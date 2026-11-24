@@ -107,41 +107,59 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 .mini.done span::after{content:"  ✓";color:#46e0a6}
 
 .tbsub{color:var(--muted);margin:6px 0 0;max-width:62ch}
-.tbparts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-@media (max-width:1000px){.tbparts{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.tbparts{grid-template-columns:1fr}}
-.tbparts.tb4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1000px){.tbparts.tb4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.tbparts.tb4{grid-template-columns:1fr}}
+.bkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.bkgrid{grid-template-columns:1fr}}
+.bk{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#141826),#10131d 62%)}
+.bk .bktop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bk .bkpill{font-size:13px;font-weight:600;color:var(--c);padding:3px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.bk .bkw{font-size:13px;color:var(--muted)}
+.bk h3{font-size:22px;margin:2px 0 0;color:#fff}
+.bk .bkd{color:#b4bccd;margin:0;font-size:15.5px;flex:1}
+.bk .bkstats{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bk .bkstats li{margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;color:#c9d0e0}
+.bk .bkstats b{color:#fff;font-size:17px;margin-right:4px}
+.bk .bkprog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bk .bkprog b{font-size:14px;color:#fff;min-width:128px}
+.bk .bkprog i{flex:1;min-width:110px;height:8px;border-radius:99px;background:#232a3b;overflow:hidden;display:block}
+.bk .bkprog i span{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .6s}
+.bk .bkact{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.bk .bkghost{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:600;text-decoration:none;color:var(--ink)}
+.bk .bkghost:hover{border-color:var(--c)}
 .view[hidden]{display:none}
 .fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="st-top"><div class="st-top-in"><a class="st-brand" href="index.html"><svg class="st-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f9bff"/><stop offset=".55" stop-color="#4fd1e8"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#stg)"/><path d="M16.00 7.60 L18.29 13.44 L24.56 13.82 L19.71 17.81 L21.29 23.88 L16.00 20.50 L10.71 23.88 L12.29 17.81 L7.44 13.82 L13.71 13.44 Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="1.2" stroke-linejoin="round"/></svg><span>IELTS <b>Studio</b></span></a><nav class="st-nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index.html#lessons">Lessons</a><a href="tests.html">Practice tests</a><a href="textbook.html">Task 1 textbook</a><a href="textbook2.html">Task 2 textbook</a><a href="resources.html">Resources</a></nav></div></header>
+<header class="st-top"><div class="st-top-in"><a class="st-brand" href="index.html"><svg class="st-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f9bff"/><stop offset=".55" stop-color="#4fd1e8"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#stg)"/><path d="M16.00 7.60 L18.29 13.44 L24.56 13.82 L19.71 17.81 L21.29 23.88 L16.00 20.50 L10.71 23.88 L12.29 17.81 L7.44 13.82 L13.71 13.44 Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="1.2" stroke-linejoin="round"/></svg><span>IELTS <b>Studio</b></span></a><nav class="st-nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index.html#lessons">Lessons</a><a href="tests.html">Practice tests</a><a href="textbooks.html">Textbooks</a><a href="resources.html">Resources</a></nav></div></header>
 <main class="wrap">
 
   <nav class="quick" aria-label="Quick links">
     <a class="panel q" href="tests.html"><span class="ico" style="background:rgba(63,220,160,.14);color:var(--r)">⏱</span><b>Practice tests</b><span>Reading and Writing tests</span></a>
-    <a class="panel q" href="resources.html"><span class="ico" style="background:rgba(79,209,232,.14);color:var(--m)">✦</span><b>Resources</b><span>Websites, banks and notes</span></a>
+    <a class="panel q" href="textbooks.html"><span class="ico" style="background:rgba(79,209,232,.14);color:var(--m)">▤</span><b>Textbooks</b><span>Writing Task 1 and Task 2</span></a>
     <a class="panel q" href="notes.html"><span class="ico" style="background:rgba(143,155,255,.14);color:var(--w)">✎</span><b>Writing notes</b><span>Task 1 language and structure</span></a>
     <a class="panel q" href="reading-notes.html"><span class="ico" style="background:rgba(124,196,255,.14);color:var(--n)">❑</span><b>Reading notes</b><span>Question types and strategies</span></a>
   </nav>
 
-  <section id="textbook" style="margin-bottom:56px">
+  <section id="textbooks" style="margin-bottom:56px">
     <div class="head">
-      <div><span class="eyebrow">Textbook</span><h2>Writing Task 1 textbook</h2><p class="tbsub">17 modules: every chart type, the language you need, exercises with answer keys and a mock test.</p></div>
-      <a class="btn" href="textbook.html">Open the textbook →</a>
+      <div><span class="eyebrow">Textbooks</span><h2>Writing textbooks</h2><p class="tbsub">Two complete books with model answers and exercises. Task 2 is worth two thirds of the Writing mark.</p></div>
+      <a class="btn" href="textbooks.html">All textbooks →</a>
     </div>
-    <div class="tbparts"><div class="panel col" style="--c:var(--w)"><h3><i></i>Foundations</h3><a class="mini" data-tb="1" href="textbook-01.html"><b>1</b><span>Foundations of Task 1</span></a></div><div class="panel col" style="--c:var(--m)"><h3><i></i>Chart types</h3><a class="mini" data-tb="2" href="textbook-02.html"><b>2</b><span>Line graphs</span></a><a class="mini" data-tb="3" href="textbook-03.html"><b>3</b><span>Bar charts</span></a><a class="mini" data-tb="4" href="textbook-04.html"><b>4</b><span>Pie charts and tables</span></a><a class="mini" data-tb="5" href="textbook-05.html"><b>5</b><span>Static and dynamic charts, comparisons and rankings, diagrams with numbers</span></a><a class="mini" data-tb="6" href="textbook-06.html"><b>6</b><span>Mixed and multiple charts</span></a></div><div class="panel col" style="--c:var(--sp)"><h3><i></i>Diagrams, maps and plans</h3><a class="mini" data-tb="7" href="textbook-07.html"><b>7</b><span>Process diagrams, life cycles and flow charts</span></a><a class="mini" data-tb="8" href="textbook-08.html"><b>8</b><span>Maps, floor plans and building layouts</span></a><a class="mini" data-tb="9" href="textbook-09.html"><b>9</b><span>Unusual and less common tasks</span></a></div><div class="panel col" style="--c:var(--r)"><h3><i></i>Language</h3><a class="mini" data-tb="10" href="textbook-10.html"><b>10</b><span>Vocabulary and expressions</span></a><a class="mini" data-tb="11" href="textbook-11.html"><b>11</b><span>Grammar for Band 7+</span></a><a class="mini" data-tb="12" href="textbook-12.html"><b>12</b><span>Paraphrasing the question</span></a><a class="mini" data-tb="13" href="textbook-13.html"><b>13</b><span>The overview paragraph</span></a></div><div class="panel col" style="--c:var(--n)"><h3><i></i>Practice and review</h3><a class="mini" data-tb="14" href="textbook-14.html"><b>14</b><span>Common mistakes and how to avoid them</span></a><a class="mini" data-tb="15" href="textbook-15.html"><b>15</b><span>Practice exercises</span></a><a class="mini" data-tb="16" href="textbook-16.html"><b>16</b><span>From Band 5.5 or 6 to Band 7+</span></a><a class="mini" data-tb="17" href="textbook-17.html"><b>17</b><span>Final resources and mock test</span></a></div></div>
-  </section>
-
-  <section id="textbook2" style="margin-bottom:56px">
-    <div class="head">
-      <div><span class="eyebrow">Textbook</span><h2>Writing Task 2 textbook</h2><p class="tbsub">16 modules: every essay type, topic vocabulary, linking and complex sentences, exercises with answer keys and a four-essay mock test.</p></div>
-      <a class="btn" href="textbook2.html">Open the textbook →</a>
-    </div>
-    <div class="tbparts tb4"><div class="panel col" style="--c:var(--w)"><h3><i></i>Foundations</h3><a class="mini" data-tb2="1" href="textbook2-01.html"><b>1</b><span>The test, the four criteria and a 40-minute plan</span></a><a class="mini" data-tb2="2" href="textbook2-02.html"><b>2</b><span>Reading the question</span></a><a class="mini" data-tb2="3" href="textbook2-03.html"><b>3</b><span>Ideas, examples and planning</span></a><a class="mini" data-tb2="4" href="textbook2-04.html"><b>4</b><span>Essay and paragraph structure</span></a></div><div class="panel col" style="--c:var(--m)"><h3><i></i>Essay types</h3><a class="mini" data-tb2="5" href="textbook2-05.html"><b>5</b><span>Opinion essays</span></a><a class="mini" data-tb2="6" href="textbook2-06.html"><b>6</b><span>Discussion essays</span></a><a class="mini" data-tb2="7" href="textbook2-07.html"><b>7</b><span>Problem and solution essays</span></a><a class="mini" data-tb2="8" href="textbook2-08.html"><b>8</b><span>Advantages and disadvantages essays</span></a><a class="mini" data-tb2="9" href="textbook2-09.html"><b>9</b><span>Two-part (direct) questions</span></a><a class="mini" data-tb2="10" href="textbook2-10.html"><b>10</b><span>Mixed and less common questions</span></a></div><div class="panel col" style="--c:var(--r)"><h3><i></i>Language</h3><a class="mini" data-tb2="11" href="textbook2-11.html"><b>11</b><span>Topic vocabulary</span></a><a class="mini" data-tb2="12" href="textbook2-12.html"><b>12</b><span>Linking, cohesion and complex sentences</span></a></div><div class="panel col" style="--c:var(--n)"><h3><i></i>Practice and review</h3><a class="mini" data-tb2="13" href="textbook2-13.html"><b>13</b><span>Developing weak ideas and fixing weak arguments</span></a><a class="mini" data-tb2="14" href="textbook2-14.html"><b>14</b><span>Practice exercises with answer keys</span></a><a class="mini" data-tb2="15" href="textbook2-15.html"><b>15</b><span>From Band 5.5 or 6 to Band 7+</span></a><a class="mini" data-tb2="16" href="textbook2-16.html"><b>16</b><span>Final resources and a four-essay mock test</span></a></div></div>
+    <div class="bkgrid"><article class="bk" data-bk="t1" style="--c:#4fd1e8">
+      <div class="bktop"><span class="bkpill">Task 1 · visuals</span><span class="bkw">One third of Writing · about 20 min</span></div>
+      <h3>Writing Task 1 textbook</h3>
+      <p class="bkd">Read any visual and write a Band 7+ report: line graphs, bar charts, pie charts, tables, mixed charts, processes, maps, plans and unusual tasks.</p>
+      <ul class="bkstats"><li><b>17</b> modules</li><li><b>20</b> drawn visuals</li><li><b>17</b> model answers</li><li><b>4</b> task mock test</li></ul>
+      <div class="bkprog"><b class="bkcount">0 of 17 modules done</b><i><span class="bkbar"></span></i></div>
+      <div class="bkact"><a class="btn bkgo" href="textbook-01.html">Start with Module 1 →</a><a class="bkghost" href="textbook.html">All modules</a></div>
+    </article><article class="bk" data-bk="t2" style="--c:#8f9bff">
+      <div class="bktop"><span class="bkpill">Task 2 · essays</span><span class="bkw">Two thirds of Writing · about 40 min</span></div>
+      <h3>Writing Task 2 textbook</h3>
+      <p class="bkd">Plan and write a Band 7+ essay: opinion, discussion, problem and solution, advantages and disadvantages, two-part and mixed questions.</p>
+      <ul class="bkstats"><li><b>16</b> modules</li><li><b>7</b> model essays</li><li><b>12</b> practice essays</li><li><b>4</b> essay mock test</li></ul>
+      <div class="bkprog"><b class="bkcount">0 of 16 modules done</b><i><span class="bkbar"></span></i></div>
+      <div class="bkact"><a class="btn bkgo" href="textbook2-01.html">Start with Module 1 →</a><a class="bkghost" href="textbook2.html">All modules</a></div>
+    </article></div>
   </section>
 
   <section id="lessons">
@@ -153,7 +171,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
     <div class="view fade" id="skillView" hidden><div class="skills" id="skills"></div></div>
   </section>
 </main>
-<footer><div class="wrap"><span>IELTS Studio · Academic preparation</span><span><a href="index.html#lessons">Lessons</a> · <a href="tests.html">Practice tests</a> · <a href="textbook.html">Task 1 textbook</a><a href="textbook2.html">Task 2 textbook</a> · <a href="resources.html">Resources</a></span></div></footer>
+<footer><div class="wrap"><span>IELTS Studio · Academic preparation</span><span><a href="index.html#lessons">Lessons</a> · <a href="tests.html">Practice tests</a> · <a href="textbooks.html">Textbooks</a> · <a href="resources.html">Resources</a></span></div></footer>
 <script>
 const L = [
   { n: 1, skill: "Mixed", title: "Mock test: where are you now?", about: "A timed Reading passage and a Writing Task 1 report, with answers and the True/False/Not Given method.", time: "90 min" },
@@ -198,7 +216,11 @@ document.getElementById("vSkill").onclick = () => view("skill");
 let v0 = "path"; try { v0 = localStorage.getItem("studio-view") || "path"; } catch (e) {}
 render(); view(v0);
 </script>
-<script>(function(){var d={};try{d=JSON.parse(localStorage.getItem('ielts-tb-done')||'{}')}catch(e){}document.querySelectorAll('.mini[data-tb]').forEach(function(a){if(d[a.dataset.tb])a.classList.add('done')})})();</script>
-<script>(function(){var d={};try{d=JSON.parse(localStorage.getItem('ielts-tb2-done')||'{}')}catch(e){}document.querySelectorAll('.mini[data-tb2]').forEach(function(a){if(d[a.dataset.tb2])a.classList.add('done')})})();</script>
+<script>(function(){var books=[{key:'ielts-tb-done',n:17,pre:'textbook-',id:'t1'},{key:'ielts-tb2-done',n:16,pre:'textbook2-',id:'t2'}];
+books.forEach(function(b){var d={};try{d=JSON.parse(localStorage.getItem(b.key)||'{}')}catch(e){}
+var c=0,next=null;for(var i=1;i<=b.n;i++){if(d[i])c++;else if(!next)next=i;}
+var q=function(s){return document.querySelector('[data-bk="'+b.id+'"] '+s)};if(!q('.bkcount'))return;
+q('.bkcount').textContent=c+' of '+b.n+' modules done';q('.bkbar').style.width=(c/b.n*100)+'%';
+var go=q('.bkgo');if(c===b.n){go.textContent='All done: review Module 1 →';go.href=b.pre+'01.html'}else if(c>0){go.href=b.pre+('0'+next).slice(-2)+'.html';go.textContent='Continue: Module '+next+' →'}})})();</script>
 </body>
 </html>
