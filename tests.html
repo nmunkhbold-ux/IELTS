@@ -146,7 +146,7 @@ const WT = [
   { id: "w5", kind: "Line graph", c: "var(--m)", s: 1 }, { id: "w6", kind: "Table", c: "var(--w)", s: 1 },
   { id: "w7", kind: "Bar chart", c: "var(--r)", s: 1 }, { id: "w8", kind: "Table", c: "var(--sp)", s: 1 },
   { id: "w9", kind: "Table and pie charts", c: "var(--m)", s: 1 }, { id: "w10", kind: "Pie charts", c: "var(--w)", s: 1 },
-  { id: "w11", kind: "Bar chart", c: "var(--r)", s: 1 }, { id: "w12", kind: "", c: "var(--sp)", s: 1, only2: 1 }];
+  { id: "w11", kind: "Bar chart", c: "var(--r)", s: 1 }, { id: "w12", kind: "Bar chart", c: "var(--sp)", s: 1 }];
 document.getElementById("wgrid").innerHTML = WT.map((w, i) => {
   let st = null; try { st = JSON.parse(localStorage.getItem("ielts-writing-" + w.id) || "null"); } catch (e) {}
   let status = "new", text = "Not started", btn = "Start test";
