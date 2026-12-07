@@ -552,8 +552,8 @@ function showResults(timeUp) {
   const rows = ALL.map(q => { const v = String(state.answers[q.n] || "").split("||").join(" / "); if (!hasKey(q)) return "<tr><td>" + q.n + "</td><td>" + (v.trim() ? esc(v) : "–") + "</td><td colspan='2' style='color:var(--muted)'>No answer key yet</td></tr>"; const ok = isRight(q, state.answers[q.n]); return "<tr><td>" + q.n + "</td><td class='" + (ok ? "ok" : "bad") + "'>" + (v.trim() ? esc(v) : "–") + (ok ? " ✓" : " ✗") + "</td><td>" + esc(keyText(q)) + "</td><td>" + esc(q.why || "") + "</td></tr>"; }).join("");
   const o = modal((timeUp ? "<p><b>Time is up.</b> Your answers have been submitted.</p>" : "") + "<div class='results'><h2>Your result</h2><div class='score'>" + right + " / " + graded.length + "</div>" + (full ? "<p>Estimated Academic Reading band: <b>" + (band ? band.toFixed(1) : "below 2.5") + "</b>. This is a practice estimate, not an official score.</p>" : "<p>" + (ALL.length - graded.length) + " questions have no answer key yet, so no band is estimated. Add the answers in <code>test-data.js</code>.</p>") +
     TEST.parts.map((p, pi) => { const qs = ALL.filter(q => q.part === pi && hasKey(q)); return p.title + ": " + qs.filter(q => isRight(q, state.answers[q.n])).length + " / " + qs.length; }).join(" &nbsp;·&nbsp; ") +
-    "<div class='row'><button class='btn' id='rev'>Review my answers</button><button class='btn ghost' id='again'>Try the test again</button></div><table><tr><th>Q</th><th>Your answer</th><th>Correct</th><th>Why</th></tr>" + rows + "</table></div>");
-  o.querySelector("#rev").onclick = () => { o.remove(); go(ALL[0].n); };
+    "<div class='row'><button class='btn' id='sendT'>&#9993; Send my results to my teacher</button><button class='btn ghost' id='rev'>Review my answers</button><button class='btn ghost' id='again'>Try the test again</button></div>" + (state.sentAt ? "<p style='font-size:.9em;color:var(--muted)'>You opened an email to your teacher on " + new Date(state.sentAt).toLocaleString() + ".</p>" : "") + "<table><tr><th>Q</th><th>Your answer</th><th>Correct</th><th>Why</th></tr>" + rows + "</table></div>");
+  o.querySelector("#rev").onclick = () => { o.remove(); go(ALL[0].n); }; o.querySelector("#sendT").onclick = () => window.sendResults();
   o.querySelector("#again").onclick = () => { localStorage.removeItem(KEY); location.reload(); };
 }
 function showMarks() {
@@ -569,5 +569,6 @@ $("testName").textContent = "Session 6 · " + (TEST === BUILTIN ? "Test 1" : "Te
 renderPartbar(); renderPassage(); renderQuestions(); highlightCurrent(); renderNav(); drawTimer();
 if (state.finished) { /* review mode */ } else if (state.started) startTimer(); else intro();
 </script>
+<script src="reading-send.js"></script>
 </body>
 </html>
