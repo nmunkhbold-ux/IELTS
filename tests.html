@@ -108,7 +108,15 @@ const T = [
   { label: "Test 2", src: "", page: "session-06.html#test2", key: null, data: window.TEST_DATA, c: "var(--w)" },
   { label: "Test 3", src: "", page: "session-10.html#test1", key: null, data: window.TEST_DATA_3, c: "var(--r)" },
   { label: "Test 4", src: "", page: "session-10.html#test2", key: null, data: window.TEST_DATA_4, c: "var(--sp)" },
-  { label: "Test 5", src: "", page: "session-10.html#test3", key: null, data: window.TEST_DATA_5, c: "var(--n)" }];
+  { label: "Test 5", src: "", page: "session-10.html#test3", key: null, data: window.TEST_DATA_5, c: "var(--n)" },
+  { label: "Test 6", name: "Dead Sea Scrolls", src: "The Dead Sea Scrolls · A second attempt at domesticating the tomato · Insight or evolution?", page: "reading-test.html#t6", key: "aum-cdreading-reading-t6", data: null, c: "var(--w)" },
+  { label: "Test 7", name: "London Underground", src: "The development of the London underground railway · Stadiums: past, present and future · To catch a king", page: "reading-test.html#t7", key: "aum-cdreading-reading-t7", data: null, c: "var(--r)" },
+  { label: "Test 8", name: "The Thylacine", src: "The thylacine · Palm oil · Building the Skyline", page: "reading-test.html#t8", key: "aum-cdreading-reading-t8", data: null, c: "var(--sp)" },
+  { label: "Test 9", name: "Bats to the Rescue", src: "Bats to the rescue · Does education fuel economic growth? · Timur Gareyev, blindfold chess champion", page: "reading-test.html#t9", key: "aum-cdreading-reading-t9", data: null, c: "var(--n)" },
+  { label: "Test 10", name: "Cambridge IELTS 20 Reading Test 1", src: "The kākāpō · To Britain · How stress affects our judgement", page: "reading-test.html#t10", key: "aum-cdreading-reading-t10", data: null, c: "var(--m)" },
+  { label: "Test 11", name: "Cambridge IELTS 20 Reading Test 2", src: "Manatees · Procrastination · Invasion of the Robot Umpires", page: "reading-test.html#t11", key: "aum-cdreading-reading-t11", data: null, c: "var(--w)" },
+  { label: "Test 12", name: "Cambridge IELTS 20 Reading Test 3", src: "Frozen food · Can the planet's coral reefs be saved? · Robots and us", page: "reading-test.html#t12", key: "aum-cdreading-reading-t12", data: null, c: "var(--r)" },
+  { label: "Test 13", name: "Cambridge IELTS 20 Reading Test 4", src: "Georgia O'Keeffe · Adapting to the effects of climate change · A new role for livestock guard dogs", page: "reading-test.html#t13", key: "aum-cdreading-reading-t13", data: null, c: "var(--sp)" }];
 const unfilled = s => /PASTE /.test(String(s || ""));
 const norm = s => String(s || "").toLowerCase().replace(/[“”"’'.,;:!?]/g, "").replace(/\s+/g, " ").trim();
 const alts = a => String(a || "").split("/").map(norm).filter(Boolean);
@@ -127,13 +135,14 @@ function scoreOf(data, answers) {
   return [right, graded];
 }
 document.getElementById("grid").innerHTML = T.map(t => {
-  const d = t.data; let name = t.data ? t.src : "Studio original test", status = "new", text = "Not started", score = "";
+  const d = t.data; let name = t.name || (t.data ? t.src : "Studio original test"), status = "new", text = "Not started", score = "";
   if (d) { name = d.name && !unfilled(d.name) && !/^Reading practice test$/.test(d.name) ? d.name : "Reading practice test"; }
   const ready = !d || !unfilled(JSON.stringify(d.parts.map(p => [p.passage, p.passageTitle])));
   let st = null; try { st = JSON.parse(localStorage.getItem(t.key || ("aum-cdreading-" + (d && d.id))) || "null"); } catch (e) {}
   if (!ready) { status = "empty"; text = "Not added yet"; }
   else if (st && st.finished) {
     status = "fin"; text = "Finished";
+    if (!d && st.score) { const [r, g] = st.score; const band = g === 40 ? (BAND.find(([m]) => r >= m) || [0, 0])[1] : null; score = `<div class="score"><b>${r}/${g}</b><span>${band ? "≈ Band " + band.toFixed(1) : ""}</span></div>`; }
     if (d) { const [r, g] = scoreOf(d, st.answers || {}); const band = g === 40 ? (BAND.find(([m]) => r >= m) || [0, 0])[1] : null; score = `<div class="score"><b>${r}/${g}</b><span>${band ? "≈ Band " + band.toFixed(1) : ""}</span></div>`; }
   } else if (st && st.started) { status = "prog"; const n = Object.values(st.answers || {}).filter(x => String(x).trim()).length; text = "In progress · " + n + " of 40 answered · " + Math.ceil((st.left || 0) / 60) + " min left"; }
   const btn = status === "fin" ? "Review results" : status === "prog" ? "Continue test" : status === "empty" ? "Open" : "Start test";
