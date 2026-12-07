@@ -97,7 +97,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
   <section class="top" style="margin-top:46px">
     <span class="eyebrow">Writing practice</span>
     <h1>Writing tests, <span class="grad">real exam screen</span>.</h1>
-    <p>Each test has Task 1 (a chart, process or map) and Task 2 (an essay) in one 60-minute session, with a live word count. Your writing is saved as you type. When you finish, you send it to your teacher by email.</p>
+    <p>Each full test has Task 1 (a chart, table, process or map) and Task 2 (an essay) in one 60-minute session, with a live word count. Your writing is saved as you type. When you finish, you send it to your teacher by email. Tests 5 to 12 also show a sample Task 2 answer after you submit.</p>
   </section>
   <div class="grid" id="wgrid"></div>
 </main>
@@ -142,7 +142,11 @@ document.getElementById("grid").innerHTML = T.map(t => {
 
 const WT = [
   { id: "w1", kind: "Line graph", c: "var(--m)" }, { id: "w2", kind: "Bar chart", c: "var(--w)" },
-  { id: "w3", kind: "Process", c: "var(--r)" }, { id: "w4", kind: "Maps", c: "var(--sp)" }];
+  { id: "w3", kind: "Process", c: "var(--r)" }, { id: "w4", kind: "Maps", c: "var(--sp)" },
+  { id: "w5", kind: "Line graph", c: "var(--m)", s: 1 }, { id: "w6", kind: "Table", c: "var(--w)", s: 1 },
+  { id: "w7", kind: "Bar chart", c: "var(--r)", s: 1 }, { id: "w8", kind: "Table", c: "var(--sp)", s: 1 },
+  { id: "w9", kind: "Table and pie charts", c: "var(--m)", s: 1 }, { id: "w10", kind: "Pie charts", c: "var(--w)", s: 1 },
+  { id: "w11", kind: "Bar chart", c: "var(--r)", s: 1 }, { id: "w12", kind: "", c: "var(--sp)", s: 1, only2: 1 }];
 document.getElementById("wgrid").innerHTML = WT.map((w, i) => {
   let st = null; try { st = JSON.parse(localStorage.getItem("ielts-writing-" + w.id) || "null"); } catch (e) {}
   let status = "new", text = "Not started", btn = "Start test";
@@ -150,7 +154,7 @@ document.getElementById("wgrid").innerHTML = WT.map((w, i) => {
     if (st.submitted) { status = "fin"; text = "Submitted"; btn = "View"; }
     else { status = "prog"; const left = Math.max(0, Math.ceil((st.endAt - Date.now()) / 60000)); text = left > 0 ? "In progress · " + left + " min left" : "Time is up"; btn = "Continue test"; }
   }
-  return `<div class="panel t" style="--c:${w.c}"><span class="n">Writing ${i + 1}</span><h2>Task 1: ${w.kind}</h2><p class="src">Task 2: essay</p><div class="stats"><span class="stat">2 tasks</span><span class="stat">60 min</span><span class="stat">150 + 250 words</span></div><span class="status ${status}">${text}</span><a class="btn${status === "fin" ? " ghost" : ""}" href="writing-test.html#${w.id}">${btn} →</a></div>`;
+  return `<div class="panel t" style="--c:${w.c}"><span class="n">Writing ${i + 1}</span><h2>${w.only2 ? "Task 2 only" : "Task 1: " + w.kind}</h2><p class="src">${w.only2 ? "One essay" : "Task 2: essay"}${w.s ? " · sample answer included" : ""}</p><div class="stats">${w.only2 ? `<span class="stat">1 task</span><span class="stat">40 min</span><span class="stat">250 words</span>` : `<span class="stat">2 tasks</span><span class="stat">60 min</span><span class="stat">150 + 250 words</span>`}</div><span class="status ${status}">${text}</span><a class="btn${status === "fin" ? " ghost" : ""}" href="writing-test.html#${w.id}">${btn} →</a></div>`;
 }).join("");
 </script>
 </body>
