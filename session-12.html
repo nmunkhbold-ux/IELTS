@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Idioms and natural expressions | IELTS Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --navy:#1F3864; --ink:#1d2433; --muted:#5a6478; --paper:#ffffff; --wash:#eef3fa; --line:#c9d5e8;
+  --mark:#ffe58a; --mark-ink:#3a2f00; --red:#b8322a; --red-wash:#fbe9e7; --green:#2e7d4f; --green-wash:#e5f3ea;
+  --btn:#1F3864; --btn-ink:#ffffff; --bar1:#1F3864; --bar2:#6F94C2; --bar3:#B4C7E7;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#9fbbe6; --ink:#e6ebf4; --muted:#a5afc2; --paper:#141a26; --wash:#1d2638; --line:#33405a;
+    --mark:#6b5a12; --mark-ink:#fff4c2; --red:#ff8a80; --red-wash:#3a1f1d; --green:#7fd19e; --green-wash:#173022;
+    --btn:#9fbbe6; --btn-ink:#0f1522; --bar1:#9fbbe6; --bar2:#5f86bb; --bar3:#3d5a85;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#9fbbe6; --ink:#e6ebf4; --muted:#a5afc2; --paper:#141a26; --wash:#1d2638; --line:#33405a;
+  --mark:#6b5a12; --mark-ink:#fff4c2; --red:#ff8a80; --red-wash:#3a1f1d; --green:#7fd19e; --green-wash:#173022;
+  --btn:#9fbbe6; --btn-ink:#0f1522; --bar1:#9fbbe6; --bar2:#5f86bb; --bar3:#3d5a85;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:780px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;color:var(--navy);margin:0 0 10px;letter-spacing:-0.01em}
+h2{font-size:24px;color:var(--navy);margin:0 0 6px;line-height:1.2}
+h3{font-size:18px;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch}
+.serif{font-family:"Newsreader",Georgia,"Times New Roman",serif}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.step{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+.step b{font-size:15px;color:var(--paper);background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hint{color:var(--muted);font-size:15px}
+mark,.hl{background:var(--mark);color:var(--mark-ink);padding:0 3px;border-radius:3px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.btn{background:var(--btn);color:var(--btn-ink);border:0;border-radius:8px;padding:10px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.prompt{background:var(--wash);border-left:5px solid var(--navy);padding:16px 18px;border-radius:0 8px 8px 0;margin:14px 0}
+.prompt small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+
+/* paraphrase machine */
+.machine{margin-top:22px;border:2px solid var(--navy);border-radius:14px;padding:22px}
+.sentence{font-family:"Newsreader",Georgia,serif;font-size:clamp(22px,3.4vw,28px);line-height:1.6}
+.chunk{cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:none;border:0;border-bottom:3px dashed var(--line);color:var(--ink);padding:0 2px;font:inherit;transition:background .2s}
+.chunk:hover{border-bottom-color:var(--navy)}
+.chunk.changed{background:var(--mark);color:var(--mark-ink);border-bottom-color:var(--mark-ink)}
+.chunk.trap{background:var(--red-wash);color:var(--red);border-bottom:3px solid var(--red);text-decoration:line-through wavy}
+.meter{display:flex;gap:6px;margin:18px 0 8px}
+.meter span{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.meter span.on{background:var(--green)}
+.feedback{min-height:48px;font-size:16px}
+.ok{color:var(--green)} .bad{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:15px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.panel{background:var(--wash);border-radius:10px;padding:18px}
+.pair{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;margin-top:10px;font-size:16px}
+.pair .k{color:var(--muted);font-size:14px;padding-top:3px}
+
+/* quiz */
+.q{border:1.5px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.q .serif{font-size:19px}
+.q .row button{min-width:110px}
+.q.right{border-color:var(--green);background:var(--green-wash)}
+.q.wrong{border-color:var(--red);background:var(--red-wash)}
+.why{margin-top:10px;font-size:15px}
+
+/* chart */
+.chart{border:1.5px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;overflow-x:auto}
+.chart svg{display:block;max-width:100%;height:auto}
+.chart svg text{fill:var(--ink);font-family:"Instrument Sans",Arial,sans-serif}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pie-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pie{width:180px;height:180px;border-radius:50%;flex:none}
+
+/* vocab cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.card{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:14px;text-align:left;min-height:120px}
+.card .front{font-weight:700;color:var(--navy);font-size:18px}
+.card .front small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.card .back{display:none;font-family:"Newsreader",Georgia,serif;font-size:17px;margin-top:8px}
+.card.open{background:var(--wash)}
+.card.open .back{display:block}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.match button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:10px 12px;text-align:left;font-size:15px}
+.match button.sel{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.match button.done{border-color:var(--green);background:var(--green-wash);color:var(--ink);cursor:default}
+.match button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.match button.no{animation:none}.chunk{transition:none}}
+
+/* red pen */
+.pen .serif{font-size:19px;line-height:1.8}
+.pen .bit{background:none;border:0;padding:0 2px;color:var(--ink);font:inherit;border-bottom:2px dotted var(--line)}
+.pen .bit:hover{border-bottom-color:var(--red)}
+.pen .bit.hit{color:var(--red);text-decoration:line-through;border-bottom-color:transparent}
+.pen .bit.miss{opacity:.45}
+
+/* writing */
+textarea{width:100%;min-height:120px;font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.5;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{padding:5px 0 5px 30px;position:relative;font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.checks li.pass::before{background:var(--green);border-color:var(--green)}
+.checks li.fail::before{border-color:var(--red)}
+select{font:inherit;font-size:16px;padding:4px 6px;border-radius:6px;border:1.5px solid var(--navy);background:var(--paper);color:var(--ink)}
+.fill{font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:2.1}
+.models{display:none;margin-top:12px}
+.models.show{display:block}
+.models p{font-family:"Newsreader",Georgia,serif;font-size:18px;border-left:3px solid var(--navy);padding-left:12px}
+details{border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+.score{font-weight:700;color:var(--navy)}
+
+/* site chrome */
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.topbar nav{max-width:780px;margin:0 auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.topbar .brand{font-weight:700;color:var(--navy);text-decoration:none;margin-right:auto}
+.topbar a{color:var(--ink);text-decoration:none;font-weight:500}
+.topbar a[aria-current="page"]{color:var(--navy);text-decoration:underline;text-underline-offset:5px}
+a{color:var(--navy)}
+.session-list{list-style:none;padding:0;margin:20px 0}
+.session-list li{border-top:1px solid var(--line)}
+.session-list a,.session-list .soon{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px 4px;text-decoration:none;color:var(--ink)}
+.session-list a:hover .t{text-decoration:underline}
+.session-list .n{font-size:28px;font-weight:700;color:var(--navy);grid-row:span 2;line-height:1}
+.session-list .t{font-weight:600;font-size:19px}
+.session-list .d{color:var(--muted);font-size:15px}
+.session-list .soon{opacity:.55}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.notes section{padding:32px 0}
+.toc{columns:2;column-gap:28px;padding-left:20px;font-size:16px}
+@media (max-width:560px){.toc{columns:1}.match{grid-template-columns:1fr}}
+.sort{display:grid;gap:10px;margin-top:12px}
+.fact{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact span{flex:1 1 100%}
+.fact.right{border-color:var(--green);background:var(--green-wash)}
+.fact.wrong{border-color:var(--red);background:var(--red-wash)}
+.wc{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* ---------- richer site pages ---------- */
+.hero{padding:8px 0 28px}
+.hero .lead{margin-bottom:22px}
+.demo{border:2px solid var(--navy);border-radius:14px;padding:20px 22px;margin-top:6px}
+.demo small{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.demo .sentence{font-size:clamp(20px,3vw,25px)}
+.demo .row{margin-top:14px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--paper);font-weight:700;font-size:19px;flex:none}
+.sgrid{display:grid;gap:14px;margin:18px 0}
+.scard{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);background:var(--paper)}
+a.scard:hover{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.scard .t{font-weight:700;font-size:19px;color:var(--navy);display:block}
+.scard .d{color:var(--muted);font-size:15px;display:block;margin-top:2px}
+.scard .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--wash);color:var(--ink)}
+.tag.new{background:var(--mark);color:var(--mark-ink)}
+.tag.done{background:var(--green-wash);color:var(--green)}
+.scard.soon{border-style:dashed;opacity:.6}
+.scard.soon .badge{background:var(--line);color:var(--muted)}
+.scard .body{flex:1}
+.mark-done{margin-left:auto;align-self:center;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.mark-done[aria-pressed="true"]{border-color:var(--green);color:var(--green);background:var(--green-wash)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media (max-width:620px){.split{grid-template-columns:1fr}.scard{flex-wrap:wrap}.mark-done{margin-left:60px}}
+.panel-link{display:block;background:var(--wash);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);border-left:5px solid var(--navy)}
+.panel-link strong{color:var(--navy);font-size:18px;display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.chips a{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:15px;text-decoration:none;color:var(--ink)}
+.chips a:hover{border-color:var(--navy);color:var(--navy)}
+.example{background:var(--wash);border-left:4px solid var(--navy);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-family:"Newsreader",Georgia,serif;font-size:18px}
+.example small{display:block;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--muted);font-size:13px;margin-bottom:2px}
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.wr div{border-radius:8px;padding:10px 14px;font-family:"Newsreader",Georgia,serif;font-size:17px}
+.wr .w{background:var(--red-wash);color:var(--ink);border:1.5px solid var(--red)}
+.wr .w::before{content:"Not this";display:block;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12.5px;color:var(--red);font-weight:600;margin-bottom:2px}
+.wr .r{background:var(--green-wash);color:var(--ink);border:1.5px solid var(--green)}
+.wr .r::before{content:"Write this";display:block;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12.5px;color:var(--green);font-weight:600;margin-bottom:2px}
+@media (max-width:560px){.wr{grid-template-columns:1fr}}
+.structure{display:grid;gap:10px;margin-top:12px}
+.structure .p{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.structure .p strong{color:var(--navy)}
+.structure .p .serif{display:block;margin-top:6px;font-size:17px}
+.remember{background:var(--mark);color:var(--mark-ink);border-radius:10px;padding:12px 16px;margin:14px 0}
+.cards.small .card{min-height:0}
+.notes .step h2{margin:0}
+
+.chunk:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+</style><style>
+.para{display:grid;grid-template-columns:28px 1fr;gap:10px;margin:0 0 14px;font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.6}
+.para b{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--navy)}
+.passage{border:1.5px solid var(--line);border-radius:12px;padding:20px;margin:14px 0}
+.passage h3{margin-top:0;font-family:"Newsreader",Georgia,serif;font-size:22px;color:var(--navy)}
+.sent{cursor:pointer;border-radius:3px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sent:hover{background:var(--wash)}
+.sent.yes{background:var(--green-wash);color:var(--green);font-weight:500}
+.sent.no{background:var(--red-wash);color:var(--red);text-decoration:line-through}
+.sent:focus-visible{outline:3px solid var(--navy);outline-offset:1px}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:28px;color:var(--navy);min-width:4ch}
+.blurred{filter:blur(6px);user-select:none;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.passage-body{transition:filter .3s}}
+.qrow{display:grid;grid-template-columns:28px 1fr;gap:6px 10px;align-items:start;margin:12px 0}
+.qrow .num{font-weight:700;color:var(--navy)}
+.ans{font:inherit;font-size:17px;padding:5px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:min(260px,100%)}
+.ans.good{border-color:var(--green);background:var(--green-wash)}
+.ans.badans{border-color:var(--red);background:var(--red-wash)}
+.small-fb{font-size:14.5px;margin-top:3px}
+.inline-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style><style>
+.part{margin:48px 0 0;padding:14px 18px;background:var(--navy);color:var(--paper);border-radius:12px;font-size:22px;scroll-margin-top:70px}
+h2[id],section[id]{scroll-margin-top:70px}
+.passage p{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.75;margin:0 0 14px}
+.passage .pn{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--muted);margin-right:8px}
+.tw{font:inherit;color:inherit;background:var(--mark);border:0;border-radius:4px;padding:0 3px;cursor:pointer;border-bottom:2px solid var(--navy)}
+.tw.ok{background:var(--green-wash);border-bottom-color:var(--green)}
+.clue{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}
+.clue b{color:var(--navy)}
+</style>
+<style id="st-theme">
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --navy:#3fdca0; --ink:#e8ebf4; --muted:#9aa3b8; --paper:#0b0d14; --wash:#141826; --line:#262c3d;
+  --mark:rgba(255,196,92,.22); --mark-ink:#ffd58a; --red:#ff7b8c; --red-wash:rgba(255,123,140,.12); --green:#46e0a6; --green-wash:rgba(70,224,166,.12);
+  --btn:#3fdca0; --btn-ink:#0b0d14; --bar1:#3fdca0; --bar2:#8ef0c8; --bar3:#3b4360; --accent2:#8ef0c8; color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#3fdca0;--paper:#0b0d14;--wash:#141826;--line:#262c3d;--ink:#e8ebf4;--btn:#3fdca0;--btn-ink:#0b0d14}}
+html{background:#0b0d14}
+body{background:radial-gradient(1100px 520px at 50% -180px, color-mix(in srgb, #3fdca0 26%, transparent), transparent 70%), radial-gradient(700px 400px at 100% 0, rgba(79,209,232,.10), transparent 70%), #0b0d14 !important; background-attachment:fixed !important; color:var(--ink)}
+.topbar{display:none !important}
+.st-top{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:rgba(11,13,20,.72);border-bottom:1px solid rgba(255,255,255,.06);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:rgba(11,13,20,.92)}
+.st-top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.st-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;letter-spacing:-.01em;font-size:17px;white-space:nowrap}
+.st-brand b{font-weight:700;background:linear-gradient(90deg,#8f9bff,#4fd1e8,#ffb35c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-mark{width:30px;height:30px;flex:none}
+.st-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.st-nav a{color:#aeb5c8;text-decoration:none;font-size:15px;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.st-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.st-nav a[aria-current="page"]{color:#0b0d14;background:#e8ebf4}
+@media (max-width:640px){.st-brand span{display:none}.st-nav a{padding:7px 10px;font-size:14px}}
+main{position:relative}
+h1{color:#fff !important;letter-spacing:-.025em}
+h1 + .lead, .lead{color:#aab2c6}
+h2{color:#fff}
+section{border-top-color:rgba(255,255,255,.07) !important}
+.part{background:linear-gradient(120deg, color-mix(in srgb, #3fdca0 30%, #141826), #141826) !important;color:#fff !important;border:1px solid color-mix(in srgb, #3fdca0 45%, transparent);box-shadow:0 10px 30px -18px #3fdca0}
+.step b{background:#3fdca0 !important;color:#0b0d14 !important;box-shadow:0 0 0 4px color-mix(in srgb, #3fdca0 22%, transparent)}
+.btn{border-radius:999px !important;box-shadow:0 8px 24px -12px #3fdca0;transition:transform .15s, box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{box-shadow:none}
+.card,.example,.prompt,.panel,.machine,.box,.cue,.die,.wr > div,.structure .p,.panel-link,details{border-radius:14px !important}
+.card,.panel-link,.example,.cue{background:var(--wash) !important;border-color:var(--line) !important}
+.chips a{background:rgba(255,255,255,.03)}
+.chips a:hover{background:color-mix(in srgb, #3fdca0 15%, transparent)}
+.tab[aria-selected="true"]{background:#3fdca0 !important;color:#0b0d14 !important;border-color:#3fdca0 !important}
+input,select,textarea{background:#0f1320 !important;color:var(--ink) !important;border-color:var(--line) !important}
+table th{color:#fff}
+a{color:#8ef0c8}
+.st-crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:#9aa3b8}
+.st-crumb a{color:#9aa3b8;text-decoration:none}.st-crumb a:hover{color:#fff}
+.st-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#ffb35c;background:color-mix(in srgb, #ffb35c 14%, transparent);border:1px solid color-mix(in srgb, #ffb35c 35%, transparent)}
+.st-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffb35c}
+.st-progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#3fdca0,#8ef0c8);box-shadow:0 0 12px #3fdca0}
+.st-done{margin:36px 0 0;padding:20px 22px;border-radius:18px;background:linear-gradient(120deg, color-mix(in srgb, #3fdca0 18%, #141826), #141826);border:1px solid color-mix(in srgb, #3fdca0 35%, transparent);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.st-done p{margin:0;flex:1;min-width:200px;color:#d6dbe8}
+.st-done button{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:#3fdca0;color:#0b0d14}
+.st-done button[aria-pressed="true"]{background:#46e0a6}
+.pager a{color:#8ef0c8}
+::selection{background:color-mix(in srgb, #3fdca0 40%, transparent)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+<style>
+.idsearch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.idsearch input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.idsearch label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted);cursor:pointer}
+.idtable td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:640px){.idtable td:first-child{white-space:normal}}
+.idtable .topic-tag{display:inline-block;font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+.hide-meaning .idtable td.m{color:transparent;text-shadow:0 0 9px var(--muted);cursor:pointer;user-select:none}
+.hide-meaning .idtable td.m.peek{color:inherit;text-shadow:none}
+.idq{margin:10px 0 0;padding-left:22px}.idq li{margin:4px 0}
+.answer{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.answer h3{margin:0 0 4px;font-size:18px}
+.answer .lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.answer .say{margin:6px 0 10px;padding-left:22px;color:var(--muted);font-size:15.5px}
+.answer .txt p{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.65;margin:8px 0}
+.answer .ids{font-size:15px;color:var(--muted);margin-top:8px}
+.ex-grid{display:grid;gap:12px}
+.ex-row{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:start}
+.ex-row input,.ex-row textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ex-row textarea{min-height:44px;resize:vertical}
+.ex-row .given{font-family:"Newsreader",Georgia,serif;font-size:18px;margin-bottom:4px}
+.ex-row .model{font-size:15px;margin-top:4px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bank span{border:1.5px dashed var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.timerbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.timerbox .clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:90px}
+.timerbox .tprompt{flex:1 1 260px;font-family:"Newsreader",Georgia,serif;font-size:19px}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.dist div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.dist b{display:block;margin-bottom:4px}
+.dist p,.dist ul{margin:4px 0;font-size:15.5px}
+</style>
+</head>
+<body>
+<header class="st-top"><div class="st-top-in"><a class="st-brand" href="index.html"><svg class="st-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f9bff"/><stop offset=".55" stop-color="#4fd1e8"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#stg)"/><path d="M16.00 7.60 L18.29 13.44 L24.56 13.82 L19.71 17.81 L21.29 23.88 L16.00 20.50 L10.71 23.88 L12.29 17.81 L7.44 13.82 L13.71 13.44 Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="1.2" stroke-linejoin="round"/></svg><span>IELTS <b>Studio</b></span></a><nav class="st-nav" aria-label="Main"><a href="index.html">Home</a><a href="index.html#lessons" aria-current="page">Lessons</a><a href="tests.html">Practice tests</a><a href="textbooks.html">Textbooks</a><a href="resources.html">Resources</a></nav></div></header>
+<main>
+  <div class="st-crumb"><a href="index.html#lessons">Lessons</a><span aria-hidden="true">/</span><span>Session 12</span><span class="st-pill">Speaking</span></div>
+  <h1>Idioms and natural expressions</h1>
+  <p class="lead">Idioms can help your Speaking score, but only when they fit naturally. In this lesson you learn 76 idioms and expressions in 8 topics, see how they work in model answers for all three parts of the Speaking test, and practise using them correctly.</p>
+  <ul class="chips">
+    <li><a href="#part-a">A. Why idioms matter</a></li><li><a href="#part-b">B. Idioms by topic</a></li><li><a href="#part-c">C. Natural expressions</a></li><li><a href="#part-d">D. Model answers</a></li><li><a href="#part-e">E. Practice</a></li><li><a href="#part-f">F. Speaking activities</a></li><li><a href="#part-g">G. Common mistakes</a></li><li><a href="#part-h">H. Homework</a></li>
+  </ul>
+
+  <h2 class="part" id="part-a">Part A. Why idioms matter in IELTS</h2>
+  <section>
+    <div class="step"><b>1</b><h2>Idioms and Lexical Resource</h2></div>
+    <p>Idiomatic language is an important part of the IELTS Speaking assessment, particularly under <strong>Lexical Resource</strong>.</p>
+<p>To achieve Band 7 or above, candidates should demonstrate the ability to use less common vocabulary and idiomatic expressions naturally and appropriately.</p>
+<p>However, memorizing a large number of idioms does not automatically improve your IELTS score.</p>
+<p>Compare these answers:</p>
+<div class="example"><small>Example A: unnatural</small>"I hit the books, burned the midnight oil, and was over the moon. Studying was a piece of cake."
+</div><div class="example"><small>Example B: natural</small>"I had to burn the midnight oil before my final exams because I hadn't prepared properly. Thankfully, I passed, so all that hard work paid off."</div>
+<p>Example B sounds more natural because the idiom fits the situation.</p>
+<div class="remember"><strong>Remember</strong><ul style="margin:6px 0 0">
+<li>Use idioms only when they fit the context.  </li>
+<li>Focus on accuracy rather than quantity.  </li>
+<li>Learn expressions in complete sentences.  </li>
+<li>Avoid forcing idioms into every answer.</li>
+<li>Idioms are informal. Use them in Speaking, not in Writing Task 1 or Task 2 essays.</li></ul></div>
+  </section>
+
+  <h2 class="part" id="part-b">Part B. Idioms and expressions by topic</h2>
+  <section>
+    <div class="step"><b>2</b><h2>Learn the idioms topic by topic</h2></div>
+    <p>Choose a topic. Read each idiom with its example, then use the questions under the table to practise with a partner. To test yourself, turn on <strong>Hide meanings</strong> and click a meaning to check it.</p>
+    <div class="idsearch"><input type="search" id="idSearch" placeholder="Search all idioms, for example “money” or “happy”" aria-label="Search idioms"><label><input type="checkbox" id="hideM"> Hide meanings</label></div>
+    <p class="hint" id="searchInfo" hidden></p>
+    <div class="tablewrap" id="searchPane" hidden><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody id="searchBody"><tr><td>Burn the midnight oil<span class="topic-tag">Work and Study</span></td><td class="m">Work or study late at night</td><td class="serif">I had to burn the midnight oil before my final exams.</td></tr><tr><td>Hit the books<span class="topic-tag">Work and Study</span></td><td class="m">Study hard</td><td class="serif">I need to hit the books this weekend.</td></tr><tr><td>A piece of cake<span class="topic-tag">Work and Study</span></td><td class="m">Something very easy</td><td class="serif">The listening test was a piece of cake.</td></tr><tr><td>Learn the ropes<span class="topic-tag">Work and Study</span></td><td class="m">Learn how to do a new job or activity</td><td class="serif">It took me a month to learn the ropes.</td></tr><tr><td>Get the hang of it<span class="topic-tag">Work and Study</span></td><td class="m">Learn how to do something</td><td class="serif">I&#x27;m finally getting the hang of programming.</td></tr><tr><td>Under pressure<span class="topic-tag">Work and Study</span></td><td class="m">Experiencing stress or demands</td><td class="serif">I usually work better under pressure.</td></tr><tr><td>Go the extra mile<span class="topic-tag">Work and Study</span></td><td class="m">Make more effort than expected</td><td class="serif">My teacher always goes the extra mile to help students.</td></tr><tr><td>Cut corners<span class="topic-tag">Work and Study</span></td><td class="m">Do something carelessly to save time or money</td><td class="serif">Some companies cut corners to reduce production costs.</td></tr><tr><td>Get your act together<span class="topic-tag">Work and Study</span></td><td class="m">Start behaving or performing better</td><td class="serif">I need to get my act together and study harder.</td></tr><tr><td>Call it a day<span class="topic-tag">Work and Study</span></td><td class="m">Stop working or doing an activity</td><td class="serif">We were exhausted, so we decided to call it a day.</td></tr><tr><td>Think outside the box<span class="topic-tag">Work and Study</span></td><td class="m">Think creatively and differently</td><td class="serif">Good teachers encourage students to think outside the box.</td></tr><tr><td>Bite the bullet<span class="topic-tag">Work and Study</span></td><td class="m">Accept a difficult or unpleasant situation and deal with it</td><td class="serif">I didn&#x27;t enjoy mathematics, but I decided to bite the bullet and study harder.</td></tr><tr><td>Burn the candle at both ends<span class="topic-tag">Work and Study</span></td><td class="m">Work or stay active for long hours with little rest</td><td class="serif">I used to burn the candle at both ends during university.</td></tr><tr><td>Blow off steam<span class="topic-tag">Work and Study</span></td><td class="m">Release stress or frustration</td><td class="serif">I usually play guitar to blow off steam after a stressful day.</td></tr><tr><td>Throw in the towel<span class="topic-tag">Work and Study</span></td><td class="m">Give up</td><td class="serif">Although the course was difficult, I refused to throw in the towel.</td></tr><tr><td>Once in a blue moon<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Very rarely</td><td class="serif">I eat fast food once in a blue moon.</td></tr><tr><td>An early bird<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Someone who wakes up early</td><td class="serif">I&#x27;m an early bird, so I prefer studying in the morning.</td></tr><tr><td>A night owl<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Someone who stays up late</td><td class="serif">My brother is a night owl and usually works late.</td></tr><tr><td>Time flies<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Time passes quickly</td><td class="serif">Time flies when I&#x27;m spending time with my friends.</td></tr><tr><td>In the nick of time<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Just before it is too late</td><td class="serif">I submitted my assignment in the nick of time.</td></tr><tr><td>At the drop of a hat<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Immediately, without hesitation or planning</td><td class="serif">I&#x27;d travel abroad at the drop of a hat if I had the opportunity.</td></tr><tr><td>Back to square one<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Return to the beginning after a failure</td><td class="serif">Our first plan didn&#x27;t work, so we were back to square one.</td></tr><tr><td>Cross that bridge when you come to it<span class="topic-tag">Time and Daily Routine</span></td><td class="m">Deal with a problem when it actually happens</td><td class="serif">I&#x27;m not worried about future problems. I&#x27;ll cross that bridge when I come to it.</td></tr><tr><td>Over the moon<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Extremely happy</td><td class="serif">I was over the moon when I received my university acceptance letter.</td></tr><tr><td>On cloud nine<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Extremely happy</td><td class="serif">She was on cloud nine after hearing the good news.</td></tr><tr><td>Feel blue<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Feel sad</td><td class="serif">I sometimes feel blue during the winter.</td></tr><tr><td>Under the weather<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Feel slightly ill</td><td class="serif">I was feeling under the weather last weekend.</td></tr><tr><td>Keep your chin up<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Stay positive during difficult times</td><td class="serif">My friends told me to keep my chin up after the exam.</td></tr><tr><td>A blessing in disguise<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Something that seems bad but eventually has a positive result</td><td class="serif">Losing my previous job was a blessing in disguise because I found a better opportunity.</td></tr><tr><td>A shoulder to cry on<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Someone who listens and provides emotional support</td><td class="serif">My sister is always a shoulder to cry on.</td></tr><tr><td>Add insult to injury<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Make a bad situation even worse</td><td class="serif">I missed my bus, and to add insult to injury, it started raining heavily.</td></tr><tr><td>Easier said than done<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Something is more difficult to do than to talk about</td><td class="serif">Staying positive is easier said than done.</td></tr><tr><td>Let something slide<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Ignore a mistake or unacceptable behaviour</td><td class="serif">My colleague is sometimes late, but I usually let it slide.</td></tr><tr><td>By the skin of your teeth<span class="topic-tag">Feelings and Emotions</span></td><td class="m">Only just succeed at something</td><td class="serif">I passed my driving test by the skin of my teeth.</td></tr><tr><td>To be honest<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Introduces a sincere or direct opinion</td><td class="serif">To be honest, I prefer reading to watching television.</td></tr><tr><td>Not my cup of tea<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Something you don&#x27;t particularly enjoy</td><td class="serif">Horror films are not my cup of tea.</td></tr><tr><td>The best of both worlds<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Enjoying two different advantages</td><td class="serif">Working remotely offers the best of both worlds.</td></tr><tr><td>On the other hand<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Introduces an opposite or contrasting point</td><td class="serif">On the other hand, online education can be isolating.</td></tr><tr><td>A double-edged sword<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Something with both positive and negative effects</td><td class="serif">Social media is a double-edged sword.</td></tr><tr><td>Hit the nail on the head<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Describe something exactly right</td><td class="serif">My teacher hit the nail on the head when she identified the main problem.</td></tr><tr><td>Sit on the fence<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Avoid choosing a side or making a decision</td><td class="serif">Some people sit on the fence when discussing environmental issues.</td></tr><tr><td>Take something with a pinch of salt<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Not completely believe something</td><td class="serif">I take online reviews with a pinch of salt.</td></tr><tr><td>Bark up the wrong tree<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Look for a solution or blame in the wrong place</td><td class="serif">If people blame students for the entire education problem, they&#x27;re barking up the wrong tree.</td></tr><tr><td>Jump on the bandwagon<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Follow a popular trend because others are doing it</td><td class="serif">Many companies jumped on the bandwagon and started using social media for marketing.</td></tr><tr><td>Let something slide<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Choose not to react to a problem or mistake</td><td class="serif">We shouldn&#x27;t let environmental problems slide.</td></tr><tr><td>Take something for granted<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Fail to appreciate something because it is always available</td><td class="serif">Many people take clean drinking water for granted.</td></tr><tr><td>You can&#x27;t judge a book by its cover<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Appearance doesn&#x27;t reveal someone&#x27;s true character or quality</td><td class="serif">You can&#x27;t judge a book by its cover because someone who looks quiet may be very intelligent.</td></tr><tr><td>Count your chickens before they hatch<span class="topic-tag">Opinions and Discussions</span></td><td class="m">Assume success before it actually happens</td><td class="serif">I don&#x27;t want to count my chickens before they hatch, so I&#x27;ll wait for the official results.</td></tr><tr><td>Cost an arm and a leg<span class="topic-tag">Money and Lifestyle</span></td><td class="m">Be extremely expensive</td><td class="serif">Buying an apartment in the city centre costs an arm and a leg.</td></tr><tr><td>Break the bank<span class="topic-tag">Money and Lifestyle</span></td><td class="m">Cost too much money</td><td class="serif">You don&#x27;t need to break the bank to enjoy a holiday.</td></tr><tr><td>Make ends meet<span class="topic-tag">Money and Lifestyle</span></td><td class="m">Have enough money to pay for basic expenses</td><td class="serif">Many families struggle to make ends meet.</td></tr><tr><td>Save for a rainy day<span class="topic-tag">Money and Lifestyle</span></td><td class="m">Save money for future emergencies</td><td class="serif">I try to save some money for a rainy day.</td></tr><tr><td>Put all your eggs in one basket<span class="topic-tag">Money and Lifestyle</span></td><td class="m">Depend entirely on one opportunity or plan</td><td class="serif">I don&#x27;t want to put all my eggs in one basket, so I&#x27;m developing several skills.</td></tr><tr><td>Get along like a house on fire<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Become very close or friendly very quickly</td><td class="serif">My best friend and I got along like a house on fire.</td></tr><tr><td>Hit it off<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Become friends quickly</td><td class="serif">We hit it off on the first day of university.</td></tr><tr><td>Keep in touch<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Stay connected with someone</td><td class="serif">I still keep in touch with my old classmates.</td></tr><tr><td>Lend a hand<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Help someone</td><td class="serif">My classmates lent me a hand with the project.</td></tr><tr><td>A shoulder to cry on<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Someone who offers emotional support</td><td class="serif">My best friend is always a shoulder to cry on.</td></tr><tr><td>Like two peas in a pod<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Two people who are very similar</td><td class="serif">My brother and I are like two peas in a pod.</td></tr><tr><td>Break the ice<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Make people feel more comfortable in a social situation</td><td class="serif">A funny joke helped break the ice during the meeting.</td></tr><tr><td>Let the cat out of the bag<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Accidentally reveal a secret</td><td class="serif">My brother let the cat out of the bag about my surprise birthday party.</td></tr><tr><td>When in Rome<span class="topic-tag">Relationships and Social Life</span></td><td class="m">Follow the customs and behaviour of the place you are visiting</td><td class="serif">When I travel abroad, I try to respect local traditions. When in Rome!</td></tr><tr><td>Off the beaten track<span class="topic-tag">Travel and Places</span></td><td class="m">Away from popular tourist destinations</td><td class="serif">I prefer visiting places off the beaten track.</td></tr><tr><td>Hit the road<span class="topic-tag">Travel and Places</span></td><td class="m">Start a journey</td><td class="serif">We hit the road early in the morning.</td></tr><tr><td>Travel light<span class="topic-tag">Travel and Places</span></td><td class="m">Travel with little luggage</td><td class="serif">I always try to travel light when I go abroad.</td></tr><tr><td>Jet-lagged<span class="topic-tag">Travel and Places</span></td><td class="m">Tired or disoriented after travelling across time zones</td><td class="serif">I was jet-lagged for two days after my flight.</td></tr><tr><td>Raining cats and dogs<span class="topic-tag">Travel and Places</span></td><td class="m">Raining very heavily</td><td class="serif">It was raining cats and dogs, so we stayed inside.</td></tr><tr><td>At the drop of a hat<span class="topic-tag">Travel and Places</span></td><td class="m">Do something immediately without hesitation</td><td class="serif">I&#x27;d go on a spontaneous road trip at the drop of a hat.</td></tr><tr><td>Break the ice<span class="topic-tag">Change and Decisions</span></td><td class="m">Make people feel comfortable</td><td class="serif">I told a joke to break the ice at the event.</td></tr><tr><td>Take something for granted<span class="topic-tag">Change and Decisions</span></td><td class="m">Not appreciate something enough</td><td class="serif">People often take their health for granted.</td></tr><tr><td>Think outside the box<span class="topic-tag">Change and Decisions</span></td><td class="m">Think creatively</td><td class="serif">We need to think outside the box to solve this problem.</td></tr><tr><td>Get out of hand<span class="topic-tag">Change and Decisions</span></td><td class="m">Become difficult to control</td><td class="serif">My spending habits got out of hand last year.</td></tr><tr><td>A turning point<span class="topic-tag">Change and Decisions</span></td><td class="m">An important moment that changes someone&#x27;s life</td><td class="serif">Moving abroad was a turning point in my life.</td></tr><tr><td>Back to square one<span class="topic-tag">Change and Decisions</span></td><td class="m">Start again from the beginning</td><td class="serif">Our business idea failed, so we were back to square one.</td></tr><tr><td>A blessing in disguise<span class="topic-tag">Change and Decisions</span></td><td class="m">Something bad that eventually produces a good result</td><td class="serif">Not getting that job was a blessing in disguise.</td></tr><tr><td>Cry over spilt milk<span class="topic-tag">Change and Decisions</span></td><td class="m">Waste time worrying about something that cannot be changed</td><td class="serif">There&#x27;s no point crying over spilt milk. We should learn from our mistakes.</td></tr></tbody></table></div>
+    <div id="topicView">
+      <div class="tabs" role="tablist" id="topicTabs"><button class="tab" role="tab" data-t="1" aria-selected="true">1. Work and Study</button><button class="tab" role="tab" data-t="2" aria-selected="false">2. Time and Daily Routine</button><button class="tab" role="tab" data-t="3" aria-selected="false">3. Feelings and Emotions</button><button class="tab" role="tab" data-t="4" aria-selected="false">4. Opinions and Discussions</button><button class="tab" role="tab" data-t="5" aria-selected="false">5. Money and Lifestyle</button><button class="tab" role="tab" data-t="6" aria-selected="false">6. Relationships and Social Life</button><button class="tab" role="tab" data-t="7" aria-selected="false">7. Travel and Places</button><button class="tab" role="tab" data-t="8" aria-selected="false">8. Change and Decisions</button></div>
+      <div class="topicpane" data-t="1">
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="1"><td>Burn the midnight oil</td><td class="m">Work or study late at night</td><td class="serif">I had to burn the midnight oil before my final exams.</td></tr><tr data-t="1"><td>Hit the books</td><td class="m">Study hard</td><td class="serif">I need to hit the books this weekend.</td></tr><tr data-t="1"><td>A piece of cake</td><td class="m">Something very easy</td><td class="serif">The listening test was a piece of cake.</td></tr><tr data-t="1"><td>Learn the ropes</td><td class="m">Learn how to do a new job or activity</td><td class="serif">It took me a month to learn the ropes.</td></tr><tr data-t="1"><td>Get the hang of it</td><td class="m">Learn how to do something</td><td class="serif">I&#x27;m finally getting the hang of programming.</td></tr><tr data-t="1"><td>Under pressure</td><td class="m">Experiencing stress or demands</td><td class="serif">I usually work better under pressure.</td></tr><tr data-t="1"><td>Go the extra mile</td><td class="m">Make more effort than expected</td><td class="serif">My teacher always goes the extra mile to help students.</td></tr><tr data-t="1"><td>Cut corners</td><td class="m">Do something carelessly to save time or money</td><td class="serif">Some companies cut corners to reduce production costs.</td></tr><tr data-t="1"><td>Get your act together</td><td class="m">Start behaving or performing better</td><td class="serif">I need to get my act together and study harder.</td></tr><tr data-t="1"><td>Call it a day</td><td class="m">Stop working or doing an activity</td><td class="serif">We were exhausted, so we decided to call it a day.</td></tr><tr data-t="1"><td>Think outside the box</td><td class="m">Think creatively and differently</td><td class="serif">Good teachers encourage students to think outside the box.</td></tr><tr data-t="1"><td>Bite the bullet</td><td class="m">Accept a difficult or unpleasant situation and deal with it</td><td class="serif">I didn&#x27;t enjoy mathematics, but I decided to bite the bullet and study harder.</td></tr><tr data-t="1"><td>Burn the candle at both ends</td><td class="m">Work or stay active for long hours with little rest</td><td class="serif">I used to burn the candle at both ends during university.</td></tr><tr data-t="1"><td>Blow off steam</td><td class="m">Release stress or frustration</td><td class="serif">I usually play guitar to blow off steam after a stressful day.</td></tr><tr data-t="1"><td>Throw in the towel</td><td class="m">Give up</td><td class="serif">Although the course was difficult, I refused to throw in the towel.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Do you enjoy studying?</li><li>Do you prefer studying alone or with others?</li><li>Do you think students should have homework?</li><li>Is it important to work hard to achieve success?</li><li>What makes someone a good teacher?</li><li>Do people work too much nowadays?</li></ol>
+    </div><div class="topicpane" data-t="2" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="2"><td>Once in a blue moon</td><td class="m">Very rarely</td><td class="serif">I eat fast food once in a blue moon.</td></tr><tr data-t="2"><td>An early bird</td><td class="m">Someone who wakes up early</td><td class="serif">I&#x27;m an early bird, so I prefer studying in the morning.</td></tr><tr data-t="2"><td>A night owl</td><td class="m">Someone who stays up late</td><td class="serif">My brother is a night owl and usually works late.</td></tr><tr data-t="2"><td>Time flies</td><td class="m">Time passes quickly</td><td class="serif">Time flies when I&#x27;m spending time with my friends.</td></tr><tr data-t="2"><td>In the nick of time</td><td class="m">Just before it is too late</td><td class="serif">I submitted my assignment in the nick of time.</td></tr><tr data-t="2"><td>At the drop of a hat</td><td class="m">Immediately, without hesitation or planning</td><td class="serif">I&#x27;d travel abroad at the drop of a hat if I had the opportunity.</td></tr><tr data-t="2"><td>Back to square one</td><td class="m">Return to the beginning after a failure</td><td class="serif">Our first plan didn&#x27;t work, so we were back to square one.</td></tr><tr data-t="2"><td>Cross that bridge when you come to it</td><td class="m">Deal with a problem when it actually happens</td><td class="serif">I&#x27;m not worried about future problems. I&#x27;ll cross that bridge when I come to it.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Are you an early bird or a night owl?</li><li>How do you usually spend your weekends?</li><li>Do you think people have enough free time?</li><li>Are you good at managing your time?</li><li>Do you prefer planning things or being spontaneous?</li></ol>
+    </div><div class="topicpane" data-t="3" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="3"><td>Over the moon</td><td class="m">Extremely happy</td><td class="serif">I was over the moon when I received my university acceptance letter.</td></tr><tr data-t="3"><td>On cloud nine</td><td class="m">Extremely happy</td><td class="serif">She was on cloud nine after hearing the good news.</td></tr><tr data-t="3"><td>Feel blue</td><td class="m">Feel sad</td><td class="serif">I sometimes feel blue during the winter.</td></tr><tr data-t="3"><td>Under the weather</td><td class="m">Feel slightly ill</td><td class="serif">I was feeling under the weather last weekend.</td></tr><tr data-t="3"><td>Keep your chin up</td><td class="m">Stay positive during difficult times</td><td class="serif">My friends told me to keep my chin up after the exam.</td></tr><tr data-t="3"><td>A blessing in disguise</td><td class="m">Something that seems bad but eventually has a positive result</td><td class="serif">Losing my previous job was a blessing in disguise because I found a better opportunity.</td></tr><tr data-t="3"><td>A shoulder to cry on</td><td class="m">Someone who listens and provides emotional support</td><td class="serif">My sister is always a shoulder to cry on.</td></tr><tr data-t="3"><td>Add insult to injury</td><td class="m">Make a bad situation even worse</td><td class="serif">I missed my bus, and to add insult to injury, it started raining heavily.</td></tr><tr data-t="3"><td>Easier said than done</td><td class="m">Something is more difficult to do than to talk about</td><td class="serif">Staying positive is easier said than done.</td></tr><tr data-t="3"><td>Let something slide</td><td class="m">Ignore a mistake or unacceptable behaviour</td><td class="serif">My colleague is sometimes late, but I usually let it slide.</td></tr><tr data-t="3"><td>By the skin of your teeth</td><td class="m">Only just succeed at something</td><td class="serif">I passed my driving test by the skin of my teeth.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>What makes you happy?</li><li>How do you deal with stress?</li><li>When was the last time you felt proud of yourself?</li><li>Is it important to stay positive?</li><li>How do people usually deal with failure?</li></ol>
+    </div><div class="topicpane" data-t="4" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="4"><td>To be honest</td><td class="m">Introduces a sincere or direct opinion</td><td class="serif">To be honest, I prefer reading to watching television.</td></tr><tr data-t="4"><td>Not my cup of tea</td><td class="m">Something you don&#x27;t particularly enjoy</td><td class="serif">Horror films are not my cup of tea.</td></tr><tr data-t="4"><td>The best of both worlds</td><td class="m">Enjoying two different advantages</td><td class="serif">Working remotely offers the best of both worlds.</td></tr><tr data-t="4"><td>On the other hand</td><td class="m">Introduces an opposite or contrasting point</td><td class="serif">On the other hand, online education can be isolating.</td></tr><tr data-t="4"><td>A double-edged sword</td><td class="m">Something with both positive and negative effects</td><td class="serif">Social media is a double-edged sword.</td></tr><tr data-t="4"><td>Hit the nail on the head</td><td class="m">Describe something exactly right</td><td class="serif">My teacher hit the nail on the head when she identified the main problem.</td></tr><tr data-t="4"><td>Sit on the fence</td><td class="m">Avoid choosing a side or making a decision</td><td class="serif">Some people sit on the fence when discussing environmental issues.</td></tr><tr data-t="4"><td>Take something with a pinch of salt</td><td class="m">Not completely believe something</td><td class="serif">I take online reviews with a pinch of salt.</td></tr><tr data-t="4"><td>Bark up the wrong tree</td><td class="m">Look for a solution or blame in the wrong place</td><td class="serif">If people blame students for the entire education problem, they&#x27;re barking up the wrong tree.</td></tr><tr data-t="4"><td>Jump on the bandwagon</td><td class="m">Follow a popular trend because others are doing it</td><td class="serif">Many companies jumped on the bandwagon and started using social media for marketing.</td></tr><tr data-t="4"><td>Let something slide</td><td class="m">Choose not to react to a problem or mistake</td><td class="serif">We shouldn&#x27;t let environmental problems slide.</td></tr><tr data-t="4"><td>Take something for granted</td><td class="m">Fail to appreciate something because it is always available</td><td class="serif">Many people take clean drinking water for granted.</td></tr><tr data-t="4"><td>You can&#x27;t judge a book by its cover</td><td class="m">Appearance doesn&#x27;t reveal someone&#x27;s true character or quality</td><td class="serif">You can&#x27;t judge a book by its cover because someone who looks quiet may be very intelligent.</td></tr><tr data-t="4"><td>Count your chickens before they hatch</td><td class="m">Assume success before it actually happens</td><td class="serif">I don&#x27;t want to count my chickens before they hatch, so I&#x27;ll wait for the official results.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Do you think social media has a positive influence?</li><li>Should people always express their opinions?</li><li>Why do people follow popular trends?</li><li>Do you think appearance is important?</li><li>Is it better to make decisions quickly or carefully?</li></ol>
+    </div><div class="topicpane" data-t="5" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="5"><td>Cost an arm and a leg</td><td class="m">Be extremely expensive</td><td class="serif">Buying an apartment in the city centre costs an arm and a leg.</td></tr><tr data-t="5"><td>Break the bank</td><td class="m">Cost too much money</td><td class="serif">You don&#x27;t need to break the bank to enjoy a holiday.</td></tr><tr data-t="5"><td>Make ends meet</td><td class="m">Have enough money to pay for basic expenses</td><td class="serif">Many families struggle to make ends meet.</td></tr><tr data-t="5"><td>Save for a rainy day</td><td class="m">Save money for future emergencies</td><td class="serif">I try to save some money for a rainy day.</td></tr><tr data-t="5"><td>Put all your eggs in one basket</td><td class="m">Depend entirely on one opportunity or plan</td><td class="serif">I don&#x27;t want to put all my eggs in one basket, so I&#x27;m developing several skills.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Why do some people struggle to save money?</li><li>Is money important for happiness?</li><li>Do young people spend too much money?</li><li>Is it better to rent or buy a house?</li><li>Why do people prefer expensive products?</li></ol>
+    </div><div class="topicpane" data-t="6" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="6"><td>Get along like a house on fire</td><td class="m">Become very close or friendly very quickly</td><td class="serif">My best friend and I got along like a house on fire.</td></tr><tr data-t="6"><td>Hit it off</td><td class="m">Become friends quickly</td><td class="serif">We hit it off on the first day of university.</td></tr><tr data-t="6"><td>Keep in touch</td><td class="m">Stay connected with someone</td><td class="serif">I still keep in touch with my old classmates.</td></tr><tr data-t="6"><td>Lend a hand</td><td class="m">Help someone</td><td class="serif">My classmates lent me a hand with the project.</td></tr><tr data-t="6"><td>A shoulder to cry on</td><td class="m">Someone who offers emotional support</td><td class="serif">My best friend is always a shoulder to cry on.</td></tr><tr data-t="6"><td>Like two peas in a pod</td><td class="m">Two people who are very similar</td><td class="serif">My brother and I are like two peas in a pod.</td></tr><tr data-t="6"><td>Break the ice</td><td class="m">Make people feel more comfortable in a social situation</td><td class="serif">A funny joke helped break the ice during the meeting.</td></tr><tr data-t="6"><td>Let the cat out of the bag</td><td class="m">Accidentally reveal a secret</td><td class="serif">My brother let the cat out of the bag about my surprise birthday party.</td></tr><tr data-t="6"><td>When in Rome</td><td class="m">Follow the customs and behaviour of the place you are visiting</td><td class="serif">When I travel abroad, I try to respect local traditions. When in Rome!</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Is it easy to make new friends?</li><li>Do friendships change as people get older?</li><li>How important is family support?</li><li>Do you prefer having a few close friends or many friends?</li><li>How do people maintain long-distance friendships?</li></ol>
+    </div><div class="topicpane" data-t="7" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="7"><td>Off the beaten track</td><td class="m">Away from popular tourist destinations</td><td class="serif">I prefer visiting places off the beaten track.</td></tr><tr data-t="7"><td>Hit the road</td><td class="m">Start a journey</td><td class="serif">We hit the road early in the morning.</td></tr><tr data-t="7"><td>Travel light</td><td class="m">Travel with little luggage</td><td class="serif">I always try to travel light when I go abroad.</td></tr><tr data-t="7"><td>Jet-lagged</td><td class="m">Tired or disoriented after travelling across time zones</td><td class="serif">I was jet-lagged for two days after my flight.</td></tr><tr data-t="7"><td>Raining cats and dogs</td><td class="m">Raining very heavily</td><td class="serif">It was raining cats and dogs, so we stayed inside.</td></tr><tr data-t="7"><td>At the drop of a hat</td><td class="m">Do something immediately without hesitation</td><td class="serif">I&#x27;d go on a spontaneous road trip at the drop of a hat.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Do you enjoy travelling?</li><li>Do you prefer travelling alone or with others?</li><li>What kind of places do you like visiting?</li><li>Why do people enjoy visiting foreign countries?</li><li>Is international travel important for young people?</li></ol>
+    </div><div class="topicpane" data-t="8" hidden>
+      <div class="tablewrap"><table class="idtable"><thead><tr><th>Idiom / expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr data-t="8"><td>Break the ice</td><td class="m">Make people feel comfortable</td><td class="serif">I told a joke to break the ice at the event.</td></tr><tr data-t="8"><td>Take something for granted</td><td class="m">Not appreciate something enough</td><td class="serif">People often take their health for granted.</td></tr><tr data-t="8"><td>Think outside the box</td><td class="m">Think creatively</td><td class="serif">We need to think outside the box to solve this problem.</td></tr><tr data-t="8"><td>Get out of hand</td><td class="m">Become difficult to control</td><td class="serif">My spending habits got out of hand last year.</td></tr><tr data-t="8"><td>A turning point</td><td class="m">An important moment that changes someone&#x27;s life</td><td class="serif">Moving abroad was a turning point in my life.</td></tr><tr data-t="8"><td>Back to square one</td><td class="m">Start again from the beginning</td><td class="serif">Our business idea failed, so we were back to square one.</td></tr><tr data-t="8"><td>A blessing in disguise</td><td class="m">Something bad that eventually produces a good result</td><td class="serif">Not getting that job was a blessing in disguise.</td></tr><tr data-t="8"><td>Cry over spilt milk</td><td class="m">Waste time worrying about something that cannot be changed</td><td class="serif">There&#x27;s no point crying over spilt milk. We should learn from our mistakes.</td></tr></tbody></table></div>
+      <p style="margin:16px 0 0"><strong>Useful IELTS questions:</strong></p><ol class="idq"><li>Have you ever made an important decision?</li><li>Is it difficult for people to change their lifestyles?</li><li>Why are some people afraid of change?</li><li>Do people learn from their mistakes?</li><li>What experiences can change someone&#x27;s life?</li></ol>
+    </div>
+    </div>
+  </section>
+
+  <h2 class="part" id="part-c">Part C. More natural expressions from Band 9 answers</h2>
+  <section>
+    <div class="step"><b>3</b><h2>Useful phrases, not all idioms</h2></div>
+    <p>These conversational expressions come from high-scoring sample answers. Some are idioms, but many are common phrases or fixed expressions, so don’t treat them all as idioms.</p>
+    <div class="tablewrap"><table class="idtable"><thead><tr><th>Expression</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Compared to</td><td class="m">Used to show a difference</td><td class="serif">Compared to my previous job, teaching is much more enjoyable.</td></tr><tr><td>To give you a concrete example</td><td class="m">Introduces a specific example</td><td class="serif">To give you a concrete example, many students work part-time.</td></tr><tr><td>Pay off</td><td class="m">Produce a good result after effort</td><td class="serif">All my hard work finally paid off.</td></tr><tr><td>In the back of my mind</td><td class="m">Something you continue to think about</td><td class="serif">In the back of my mind, I knew I needed a change.</td></tr><tr><td>For ages</td><td class="m">For a very long time</td><td class="serif">I&#x27;ve wanted to visit Japan for ages.</td></tr><tr><td>As soon as</td><td class="m">Immediately after something happens</td><td class="serif">As soon as I graduated, I started looking for a job.</td></tr><tr><td>Rather than</td><td class="m">Instead of</td><td class="serif">I prefer travelling by train rather than by bus.</td></tr><tr><td>The vast majority</td><td class="m">Most of something</td><td class="serif">The vast majority of students prefer interactive lessons.</td></tr><tr><td>Be spoiled for choice</td><td class="m">Have many good options</td><td class="serif">Tourists are spoiled for choice when visiting this city.</td></tr><tr><td>On your doorstep</td><td class="m">Very close to where you live</td><td class="serif">We have several beautiful parks on our doorstep.</td></tr><tr><td>In terms of</td><td class="m">Regarding a particular aspect</td><td class="serif">In terms of education, technology has changed a lot.</td></tr><tr><td>At face value</td><td class="m">Accept something without questioning it</td><td class="serif">People shouldn&#x27;t accept everything they read online at face value.</td></tr><tr><td>Work experience</td><td class="m">Practical experience in a workplace</td><td class="serif">I gained valuable work experience during university.</td></tr><tr><td>Come to the conclusion</td><td class="m">Reach a decision or opinion</td><td class="serif">I came to the conclusion that studying abroad was the right choice.</td></tr><tr><td>For the time being</td><td class="m">For now</td><td class="serif">I&#x27;m happy with my current job for the time being.</td></tr><tr><td>When it comes to</td><td class="m">Regarding a particular subject</td><td class="serif">When it comes to education, practical experience is important.</td></tr></tbody></table></div>
+  </section>
+
+  <h2 class="part" id="part-d">Part D. Model answers</h2>
+  <section>
+    <div class="step"><b>4</b><h2>Speaking Part 1</h2></div>
+    <p>Idioms are <mark>highlighted</mark>. Notice that each answer uses only one or two, and each one fits the situation.</p>
+    <div class="answer"><span class="lbl">Part 1 · Band 7–8 model answer</span><h3>1. Are you an early bird or a night owl?</h3>
+  <div class="txt"><p>“I&#x27;m definitely more of a <mark>night owl</mark>. I usually feel more productive in the evening because there are fewer distractions. Sometimes I even <mark>burn the midnight oil</mark> when I have an important assignment to finish. However, I&#x27;m trying to develop a healthier sleeping routine.”</p></div>
+  <div class="ids"><strong>Idioms:</strong> Night owl – someone who stays up late; Burn the midnight oil – work late at night.</div><div class="ids"><strong>Why it works:</strong> The answer gives a direct response, explains the reason, and includes a personal example.</div></div><div class="answer"><span class="lbl">Part 1 · Band 7–8 model answer</span><h3>2. How often do you go out with friends?</h3>
+  <div class="txt"><p>“Not as often as I used to, mainly because everyone has become quite busy with work and studies. We probably meet <mark>once in a blue moon</mark> nowadays. However, whenever we get together, <mark>time flies</mark> because we always have so much to talk about.”</p></div>
+  <div class="ids"><strong>Idioms:</strong> Once in a blue moon – very rarely; Time flies – time passes quickly.</div></div><div class="answer"><span class="lbl">Part 1 · Band 7–8 model answer</span><h3>3. Do you enjoy learning new things?</h3>
+  <div class="txt"><p>“Absolutely. I think learning new skills is essential for personal development. Sometimes it can be challenging at first, but once I <mark>get the hang of it</mark>, I really enjoy the process. I particularly like learning practical skills that I can use in everyday life.”</p></div>
+  <div class="ids"><strong>Idioms:</strong> Get the hang of it – learn how to do something.</div></div><div class="answer"><span class="lbl">Part 1 · Band 7–8 model answer</span><h3>4. Do you like expensive things?</h3>
+  <div class="txt"><p>“Not necessarily. I don&#x27;t mind spending money on something that is good quality, but I don&#x27;t think expensive always means better. Some luxury products <mark>cost an arm and a leg</mark>, so I&#x27;d rather make sure something is worth the money before buying it.”</p></div>
+  <div class="ids"><strong>Idioms:</strong> Cost an arm and a leg – be extremely expensive.</div></div><div class="answer"><span class="lbl">Part 1 · Band 7–8 model answer</span><h3>5. Do you enjoy meeting new people?</h3>
+  <div class="txt"><p>“Yes, although I&#x27;m sometimes a little shy at first. I find that having something in common makes it much easier to <mark>break the ice</mark>. Once I feel comfortable, I can usually <mark>get along</mark> with people quite well.”</p></div>
+  <div class="ids"><strong>Idioms:</strong> Break the ice – make people comfortable; Get along – have a friendly relationship.</div></div>
+  </section>
+  <section>
+    <div class="step"><b>5</b><h2>Speaking Part 2</h2></div>
+    <div class="answer"><span class="lbl">Part 2 · Cue card 1 · Band 8 model answer</span><h3>Describe an important achievement in your life.</h3>
+  <p style="margin:6px 0 0" class="hint">You should say:</p><ul class="say"><li>What you achieved</li><li>When you achieved it</li><li>How difficult it was</li><li>And explain how you felt about it.</li></ul>
+  <div class="txt"><p>“I&#x27;d like to talk about completing an important university project that I had been working on for several weeks.</p><p>At the beginning, I found it extremely challenging because I had very little experience with the technical aspects of the project. I had to <mark>hit the books</mark> and spend several evenings researching different methods and solutions.</p><p>There were moments when I felt overwhelmed, especially when things didn&#x27;t go according to plan. However, I decided not to <mark>throw in the towel</mark>. Instead, I asked my classmates for advice and tried to improve my work.</p><p>Eventually, I managed to complete everything before the deadline. I was absolutely <mark>over the moon</mark> because all my hard work had finally <mark>paid off</mark>.</p><p>Looking back, I would say this experience was <mark>a turning point</mark> for me because it taught me to become more independent and confident. It also showed me that difficult things are often easier once you <mark>get the hang of them</mark>.”</p></div><div class="ids"><strong>Idioms used:</strong> Hit the books, Throw in the towel, Over the moon, Pay off, A turning point, Get the hang of it.</div></div><div class="answer"><span class="lbl">Part 2 · Cue card 2 · Band 8 model answer</span><h3>Describe a time when something bad turned into something positive.</h3>
+  <p style="margin:6px 0 0" class="hint">You should say:</p><ul class="say"><li>What happened</li><li>When it happened</li><li>Why it seemed negative at first</li><li>And explain how it became positive.</li></ul>
+  <div class="txt"><p>“I&#x27;d like to describe a situation when I didn&#x27;t get accepted for an opportunity that I really wanted.</p><p>At first, I was extremely disappointed because I had spent a lot of time preparing for it. I felt that all my effort had been wasted, and I wasn&#x27;t sure what to do next.</p><p>However, after some time, I realized that the experience was actually <mark>a blessing in disguise</mark>. It encouraged me to explore other opportunities and improve my skills.</p><p>Eventually, I found another opportunity that suited my interests much better. Looking back, I think the original rejection was <mark>a turning point</mark> because it helped me understand what I really wanted.</p><p>I learned that sometimes things don&#x27;t <mark>go according to plan</mark>, but that doesn&#x27;t necessarily mean the outcome will be negative.”</p></div><div class="ids"><strong>Idioms used:</strong> A blessing in disguise, A turning point, Go according to plan.</div></div><div class="answer"><span class="lbl">Part 2 · Cue card 3 · Band 8 model answer</span><h3>Describe a person you enjoy spending time with.</h3>
+  <p style="margin:6px 0 0" class="hint">You should say:</p><ul class="say"><li>Who the person is</li><li>How you met</li><li>What you usually do together</li><li>And explain why you enjoy their company.</li></ul>
+  <div class="txt"><p>“I&#x27;d like to talk about one of my closest friends, whom I met during university.</p><p>We actually <mark>hit it off</mark> on the first day we met because we had similar interests and a very similar sense of humour. In fact, we&#x27;re <mark>like two peas in a pod</mark>.</p><p>We usually spend time discussing our studies, listening to music, or simply going out for coffee. Whenever we meet, <mark>time flies</mark> because we always have something interesting to talk about.</p><p>What I appreciate most about this person is that they are always there for me. Whenever I&#x27;m going through a difficult time, they&#x27;re <mark>a shoulder to cry on</mark>.</p><p>I think having someone like that in your life is incredibly valuable, and I hope we&#x27;ll <mark>keep in touch</mark> for many years.”</p></div><div class="ids"><strong>Idioms used:</strong> Hit it off, Like two peas in a pod, Time flies, A shoulder to cry on, Keep in touch.</div></div>
+  </section>
+  <section>
+    <div class="step"><b>6</b><h2>Speaking Part 3</h2></div>
+    <p>Part 3 asks you to discuss broader ideas and explain your opinions in more depth. Use idioms selectively here: the ideas matter more.</p>
+    <div class="answer"><span class="lbl">Part 3 · Education</span><h3>Is working hard more important than having natural talent?</h3>
+  <div class="txt"><p>“I would say that both are important, but hard work is probably more significant in the long run. Natural talent can give someone a head start, but without consistent effort, it&#x27;s difficult to achieve long-term success. For example, a talented student who doesn&#x27;t <mark>hit the books</mark> regularly might perform worse than someone who studies consistently.”</p></div><div class="ids"><strong>Idioms:</strong> Hit the books.</div></div><div class="answer"><span class="lbl">Part 3 · Technology</span><h3>Do you think social media has a positive influence on society?</h3>
+  <div class="txt"><p>“I think social media is <mark>a double-edged sword</mark>. On the one hand, it allows people to communicate easily and access information. <mark>On the other hand</mark>, it can spread misinformation and encourage unhealthy comparisons. People should <mark>take online information with a pinch of salt</mark> rather than believing everything they see.”</p></div><div class="ids"><strong>Idioms:</strong> A double-edged sword, On the other hand, Take something with a pinch of salt.</div></div><div class="answer"><span class="lbl">Part 3 · Money</span><h3>Why do some people find it difficult to save money?</h3>
+  <div class="txt"><p>“I think the main reason is the increasing cost of living. In many cities, housing, transportation, and groceries <mark>cost an arm and a leg</mark>. As a result, many families struggle to <mark>make ends meet</mark>. Another reason is consumerism, as people are constantly encouraged to buy things they don&#x27;t necessarily need.”</p></div><div class="ids"><strong>Idioms:</strong> Cost an arm and a leg, Make ends meet.</div></div><div class="answer"><span class="lbl">Part 3 · Environment</span><h3>Why do people sometimes ignore environmental problems?</h3>
+  <div class="txt"><p>“I think one reason is that people tend to <mark>take natural resources for granted</mark>. They don&#x27;t always realize how much damage their everyday habits can cause. Some people also blame individuals when the bigger problem is poor government policy or industrial pollution. In those situations, they might be <mark>barking up the wrong tree</mark>.”</p></div><div class="ids"><strong>Idioms:</strong> Take something for granted, Bark up the wrong tree.</div></div><div class="answer"><span class="lbl">Part 3 · Work</span><h3>Do you think people should prioritize their careers over their personal lives?</h3>
+  <div class="txt"><p>“I don&#x27;t think people should focus entirely on their careers because maintaining a healthy work-life balance is essential. Some people <mark>burn the candle at both ends</mark> by working long hours and sacrificing their free time. Although that might bring short-term success, it isn&#x27;t necessarily sustainable. People need time to relax and <mark>blow off steam</mark>.”</p></div><div class="ids"><strong>Idioms:</strong> Burn the candle at both ends, Blow off steam.</div></div>
+  </section>
+
+  <h2 class="part" id="part-e">Part E. Practice</h2>
+  <section>
+    <div class="step"><b>7</b><h2>Exercise 1: match the idiom with its meaning</h2></div>
+    <div id="ex1"></div><p><button class="btn" id="ex1Btn" type="button">Check</button></p><p class="feedback" id="ex1Fb"></p>
+  </section>
+  <section>
+    <div class="step"><b>8</b><h2>Exercise 2: complete the sentences</h2></div>
+    <p>Choose the correct idiom from the word bank for each sentence.</p>
+    <div class="bank"><span>Over the moon</span><span>Hit the books</span><span>Make ends meet</span><span>Break the ice</span><span>Go the extra mile</span><span>A blessing in disguise</span><span>Take it with a pinch of salt</span><span>Call it a day</span><span>Think outside the box</span><span>Keep your chin up</span></div>
+    <div id="ex2"></div><p><button class="btn" id="ex2Btn" type="button">Check</button></p><p class="feedback" id="ex2Fb"></p>
+  </section>
+  <section>
+    <div class="step"><b>9</b><h2>Exercise 3: correct the mistakes</h2></div>
+    <p>Rewrite each sentence correctly, then press Check.</p>
+    <div class="ex-grid" id="ex3"></div><p><button class="btn" id="ex3Btn" type="button">Check</button></p><p class="feedback" id="ex3Fb"></p>
+  </section>
+  <section>
+    <div class="step"><b>10</b><h2>Exercise 4: replace basic vocabulary with idioms</h2></div>
+    <p>Rewrite each sentence using a suitable idiom. There is more than one possible answer, so compare yours with the suggested answers.</p>
+    <div class="ex-grid" id="ex4"></div><p><button class="btn" id="ex4Btn" type="button">Show possible answers</button></p>
+  </section>
+  <section>
+    <div class="step"><b>11</b><h2>Exercise 5: create your own sentences</h2></div>
+    <p>Write an original sentence about your own experience for each idiom. The check turns green when your sentence uses the idiom and is at least eight words long.</p>
+    <div class="ex-grid" id="ex5"></div>
+  </section>
+
+  <h2 class="part" id="part-f">Part F. Speaking activities</h2>
+  <section>
+    <div class="step"><b>12</b><h2>Practise out loud</h2></div>
+    <h3>Activity 1: Idiom Challenge</h3>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>Divide students into pairs.  </li>
+<li>Give each student five idioms.  </li>
+<li>Students must explain each idiom without using the actual expression.  </li>
+<li>Their partner guesses the idiom.  </li>
+<li>Give one point for every correct answer.</li>
+</ol>
+<p>Example:</p>
+<p>Student A: "It's something you do when you study very late at night."</p>
+<p>Student B: "Burn the midnight oil!"</p>
+<h3>Activity 2: Tell Me a Story</h3>
+<p>Students work in pairs.</p>
+<p>Give each pair three random idioms. They must create a short story using all three expressions naturally.</p>
+<p>Example idioms:</p>
+<ul>
+<li>Once in a blue moon  </li>
+<li>A blessing in disguise  </li>
+<li>Hit the road</li>
+</ul>
+<p><strong>Example story:</strong></p>
+<p>"Once in a blue moon, my friends and I decide to go on a spontaneous trip. Last summer, we missed our original flight, which seemed terrible at first. However, it turned out to be a blessing in disguise because we discovered a much more beautiful destination. The next morning, we hit the road early and explored the countryside."</p>
+<h3>Activity 3: IELTS Part 1 Speed Speaking</h3>
+<p>Students have 30 seconds to answer each question.</p>
+<p>Questions:</p>
+<ol>
+<li>Are you an early bird or a night owl?  </li>
+<li>Do you enjoy cooking?  </li>
+<li>How often do you travel?  </li>
+<li>Do you enjoy shopping?  </li>
+<li>What do you usually do when you feel stressed?  </li>
+<li>Do you like meeting new people?  </li>
+<li>Do you prefer studying alone?  </li>
+<li>Do you enjoy learning new skills?</li>
+</ol>
+<p><strong>Challenge:</strong> Use one idiom naturally in each answer.</p>
+<div class="timerbox"><button class="btn" id="spNew" type="button">New question</button><span class="tprompt" id="spQ">Press the button for a question.</span><span class="clock" id="spClock">0:30</span><button class="btn ghost" id="spGo" type="button">Start 30 seconds</button></div>
+<h3>Activity 4: The 60-Second Challenge</h3>
+<p>Students select one topic and speak for 60 seconds without stopping.</p>
+<p>Topics:</p>
+<ul>
+<li>A time when you overcame a challenge.  </li>
+<li>A person who helped you.  </li>
+<li>An important decision you made.  </li>
+<li>A memorable trip.  </li>
+<li>A skill you learned.  </li>
+<li>Something expensive you would like to buy.</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Use at least two suitable idioms.  </li>
+<li>Include one personal example.  </li>
+<li>Avoid memorized answers.  </li>
+<li>Focus on fluency and natural expression.</li>
+</ul><div class="timerbox"><button class="btn" id="cdNew" type="button">New topic</button><span class="tprompt" id="cdQ">Press the button for a topic.</span><span class="clock" id="cdClock">1:00</span><button class="btn ghost" id="cdGo" type="button">Start 60 seconds</button></div>
+  </section>
+
+  <h2 class="part" id="part-g">Part G. Common mistakes and usage notes</h2>
+  <section>
+    <div class="step"><b>13</b><h2>Small changes break an idiom</h2></div>
+    <p>Idioms are fixed. Changing one word, adding or removing <em>the</em>, or using the wrong verb form makes them sound wrong.</p>
+    <div class="tablewrap"><table><thead><tr><th>Incorrect</th><th>Correct</th></tr></thead><tbody><tr><td class="bad">On the cloud nine</td><td class="ok">On cloud nine</td></tr><tr><td class="bad">Hit the book</td><td class="ok">Hit the books</td></tr><tr><td class="bad">Once in a blue moons</td><td class="ok">Once in a blue moon</td></tr><tr><td class="bad">Costed an arm and a leg</td><td class="ok">Cost an arm and a leg</td></tr><tr><td class="bad">Hit off immediately</td><td class="ok">Hit it off immediately</td></tr><tr><td class="bad">A night birds</td><td class="ok">A night owl</td></tr><tr><td class="bad">By the skin of my tooth</td><td class="ok">By the skin of my teeth</td></tr><tr><td class="bad">Break the ice with someone (in every context)</td><td class="ok">Break the ice in a social situation</td></tr><tr><td class="bad">Take with pinch of salt</td><td class="ok">Take with a pinch of salt</td></tr><tr><td class="bad">Get out from hand</td><td class="ok">Get out of hand</td></tr></tbody></table></div>
+  </section>
+  <section>
+    <div class="step"><b>14</b><h2>Important distinctions</h2></div>
+    <div class="dist"><div><b>Over the moon vs. On cloud nine</b><p>Both mean extremely happy. They are interchangeable in many everyday contexts.</p></div><div><b>Hit it off vs. Get along</b><ul>
+<li>Hit it off: Become friends quickly when you first meet.</li>
+<li>Get along: Have a good relationship over time.</li>
+</ul></div><div><b>A piece of cake vs. Easy</b><ul>
+<li>A piece of cake is informal and conversational.</li>
+<li>Easy is more neutral and can be used in almost any situation.</li>
+</ul></div><div><b>Once in a blue moon vs. Rarely</b><p>Both mean something happens very infrequently. The idiom is more conversational.</p></div><div><b>Under pressure vs. Under the weather</b><ul>
+<li>Under pressure: Feeling stressed because of demands.</li>
+<li>Under the weather: Feeling slightly ill.</li>
+</ul></div></div>
+  </section>
+
+  <h2 class="part" id="part-h">Part H. Homework</h2>
+  <section>
+    <div class="step"><b>15</b><h2>Homework</h2></div>
+    <h3>Task 1: Vocabulary</h3>
+<p>Choose 15 idioms from this lesson.</p>
+<p>For each idiom:</p>
+<ul>
+<li>Write its meaning.  </li>
+<li>Write one original sentence.  </li>
+<li>Identify which IELTS topic it could be used for.</li>
+</ul>
+<h3>Task 2: Speaking Recording</h3>
+<p>Record yourself answering these three IELTS questions.</p>
+<ol>
+<li>Describe a time when you worked very hard to achieve something.  </li>
+<li>Do you think money is important for happiness?  </li>
+<li>How has technology changed people's lives?</li>
+</ol>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>Speak for 1–2 minutes for Question 1.  </li>
+<li>Speak for 30–60 seconds for Questions 2 and 3.  </li>
+<li>Use at least five different idioms across your three answers.  </li>
+<li>Make sure every idiom is used correctly.</li>
+</ul>
+<h3>Task 3: Reflection</h3>
+<p>Answer the following questions:</p>
+<ol>
+<li>Which five idioms do you think you will use most often?  </li>
+<li>Which idioms were the most difficult to understand?  </li>
+<li>Do you think using idioms makes you sound more natural? Why?</li>
+</ol>
+    <div class="remember"><strong>Final reminder.</strong> The goal of IELTS Speaking is not to sound like a dictionary. It is to communicate confidently, naturally, and accurately. A candidate who uses one idiom correctly in a meaningful answer is demonstrating better language control than someone who forces five idioms into an unrelated response. **Learn the expression. Understand the context. Practise using it naturally.**</div>
+  </section>
+
+  <details><summary>For teachers: a 120-minute lesson plan and teaching notes</summary><p><strong>Suggested 120-minute lesson structure</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Teaching activity</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warm-up</td>
+<td>Ask students what idioms they already know</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>Explain idioms and IELTS Lexical Resource</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>Introduce idioms by topic</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>Context practice</td>
+<td>Compare basic and idiomatic sentences</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Model answers</td>
+<td>Analyze Parts 1, 2, and 3 answers</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Exercises</td>
+<td>Complete vocabulary and grammar exercises</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Speaking practice</td>
+<td>Pair activities and Part 2 cue cards</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>Final challenge</td>
+<td>60-second speaking challenge and feedback</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Homework</td>
+<td>Explain recording and writing assignments</td>
+<td>5 min</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teaching recommendations:</strong></p>
+<ol>
+<li>Do not teach all idioms as a memorization list. Group them by topic and introduce them in context.  </li>
+<li>Ask students to relate expressions to their own experiences.  </li>
+<li>Demonstrate how to use idioms in complete answers.  </li>
+<li>Correct inaccurate usage immediately but encourage students to keep speaking.  </li>
+<li>Teach students to use idioms selectively, especially in Part 3.  </li>
+<li>Encourage students to develop their answers instead of focusing only on vocabulary.</li>
+</ol></details>
+
+  <div class="st-done"><p><strong>Finished this lesson?</strong> Mark it as done to track your progress on the home page.</p><button id="st-done-btn" type="button" aria-pressed="false">Mark this lesson as done</button></div>
+  <nav class="pager"><a href="session-11.html">Previous: Session 11</a><a href="index.html#lessons">All lessons</a></nav>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const norm = t => t.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9,' -]/g, " ").replace(/\s+/g, " ").trim();
+const words = t => t.trim().split(/\s+/).filter(Boolean).length;
+const esc = t => String(t);
+
+function score(id, ok, total, good, bad) {
+  const el = $(id); if (!el) return;
+  el.innerHTML = "<span class='" + (ok === total ? "ok" : "bad") + "'><strong>" + ok + " / " + total + ".</strong> " + (ok === total ? (good || "All correct.") : (bad || "")) + "</span>";
+}
+
+// Multiple choice. items: [question, [options], correctIndex, explanation]
+function mcq(id, items, opt) {
+  opt = opt || {}; const box = $(id); let done = 0, right = 0;
+  items.forEach(([q, opts, ans, why], qi) => {
+    const d = document.createElement("div"); d.className = "q";
+    const num = (opt.start || 1) + qi;
+    d.innerHTML = (q ? "<p><strong>" + num + ".</strong> " + q + "</p>" : "") + "<div></div><p class='why' hidden></p>";
+    const o = d.children[q ? 1 : 0], w = d.children[q ? 2 : 1];
+    opts.forEach((t, i) => {
+      const b = document.createElement("button"); b.className = "btn ghost";
+      b.style.cssText = "display:block;width:100%;text-align:left;margin:8px 0;font-weight:500";
+      b.textContent = "ABCDEFG"[i] + ")  " + t;
+      b.onclick = () => {
+        if (d.dataset.done) return; d.dataset.done = 1; done++;
+        const ok = i === ans; if (ok) right++;
+        d.classList.add(ok ? "right" : "wrong"); o.children[ans].style.borderColor = "var(--green)";
+        w.hidden = false; w.innerHTML = "<strong class='" + (ok ? "ok" : "bad") + "'>" + (ok ? "Correct." : "Not quite.") + "</strong> " + why;
+        if (opt.fb && done === items.length) score(opt.fb, right, items.length, opt.good, opt.bad);
+      };
+      o.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+
+// True/False/Not Given or Yes/No/Not Given. items: [statement, answer, explanation]
+function tfng(id, items, opt) {
+  opt = opt || {}; const labels = opt.labels || ["TRUE", "FALSE", "NOT GIVEN"];
+  const box = $(id); let done = 0, right = 0;
+  items.forEach(([s, ans, why], i) => {
+    const d = document.createElement("div"); d.className = "q";
+    d.innerHTML = "<p><strong>" + ((opt.start || 1) + i) + ".</strong> " + s + "</p><div class='inline-row'></div><p class='why' hidden></p>";
+    const row = d.children[1], w = d.children[2];
+    labels.forEach(l => {
+      const b = document.createElement("button"); b.className = "btn ghost"; b.textContent = l;
+      b.onclick = () => {
+        if (d.dataset.done) return; d.dataset.done = 1; done++;
+        const ok = l === ans; if (ok) right++;
+        d.classList.add(ok ? "right" : "wrong");
+        [...row.children].forEach(x => { if (x.textContent === ans) x.style.borderColor = "var(--green)"; });
+        w.hidden = false;
+        w.innerHTML = "<strong class='" + (ok ? "ok" : "bad") + "'>" + (ok ? "Correct: " : "The answer is ") + ans + ".</strong> " + why;
+        if (done === items.length && opt.fb) score(opt.fb, right, items.length, opt.good, opt.bad);
+      };
+      row.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+
+// Gap fill / short answer. items: [text with ___ (or a question), [accepted], evidence]
+function gaps(id, btnId, fbId, max, items, opt) {
+  opt = opt || {}; const box = $(id);
+  items.forEach(([q], i) => {
+    const d = document.createElement("div"); d.className = "qrow";
+    const n = (opt.start || 1) + i;
+    if (q.includes("___")) {
+      const p = q.split("___");
+      d.innerHTML = "<span class='num'>" + n + "</span><div><span class='serif' style='font-size:18px'>" + p[0] + "</span><input class='ans' aria-label='Answer " + n + "' data-i='" + i + "'><span class='serif' style='font-size:18px'>" + p[1] + "</span><div class='small-fb'></div></div>";
+    } else {
+      d.innerHTML = "<span class='num'>" + n + "</span><div><div>" + q + "</div><input class='ans' aria-label='Answer " + n + "' data-i='" + i + "'><div class='small-fb'></div></div>";
+    }
+    box.appendChild(d);
+  });
+  $(btnId).onclick = () => {
+    let ok = 0;
+    box.querySelectorAll("input").forEach(inp => {
+      const [q, acc, ev] = items[inp.dataset.i]; const v = norm(inp.value).replace(/^the /, "");
+      const fb = inp.parentElement.querySelector(".small-fb");
+      if (!v) { inp.className = "ans"; fb.textContent = ""; return; }
+      if (words(inp.value) > max) { inp.className = "ans badans"; fb.innerHTML = "<span class='bad'>Too many words: the limit is " + max + ". In the exam this is marked wrong.</span>"; return; }
+      const g = acc.some(a => norm(a).replace(/^the /, "") === v); if (g) ok++;
+      inp.className = "ans " + (g ? "good" : "badans");
+      fb.innerHTML = g ? "<span class='ok'>Evidence: " + ev + "</span>" : "<span class='bad'>Answer: <strong>" + acc[0] + "</strong>. Evidence: " + ev + "</span>";
+    });
+    score(fbId, ok, items.length, opt.good || "All correct. Spelling counts, so check every letter.", opt.bad || "Copy words exactly from the passage and keep to the word limit.");
+  };
+}
+
+// Flip cards. items: [front, small, back]
+function cards(id, items) {
+  items.forEach(([f, s, b]) => {
+    const c = document.createElement("button"); c.className = "card"; c.setAttribute("aria-expanded", "false");
+    c.innerHTML = "<div class='front'>" + f + (s ? "<small>" + s + "</small>" : "") + "</div><div class='back'>" + b + "</div>";
+    c.onclick = () => { c.classList.toggle("open"); c.setAttribute("aria-expanded", c.classList.contains("open")); };
+    $(id).appendChild(c);
+  });
+}
+
+// Sorting. cats: [label], items: [text, correctLabel, note]
+function sorter(id, fbId, cats, items, opt) {
+  opt = opt || {}; let done = 0, right = 0;
+  items.forEach(([t, a, note]) => {
+    const d = document.createElement("div"); d.className = "fact"; d.innerHTML = "<span class='serif'>" + t + "</span>";
+    cats.forEach(c => {
+      const b = document.createElement("button"); b.className = "btn ghost"; b.textContent = c;
+      b.onclick = () => {
+        if (d.dataset.done) return; d.dataset.done = 1; done++;
+        const ok = c === a; if (ok) right++; d.classList.add(ok ? "right" : "wrong");
+        const n = document.createElement("span"); n.className = "small-fb " + (ok ? "ok" : "bad"); n.style.flexBasis = "100%";
+        n.textContent = (ok ? "" : "Answer: " + a + ". ") + (note || ""); if (n.textContent) d.appendChild(n);
+        if (done === items.length) score(fbId, right, items.length, opt.good, opt.bad);
+      };
+      d.appendChild(b);
+    });
+    $(id).appendChild(d);
+  });
+}
+
+// Click the topic sentence. paras: [[sentences], correctIndex, explanation]
+function topicPick(id, paras) {
+  paras.forEach(([s, ans, why], pi) => {
+    const d = document.createElement("div"); d.className = "q";
+    d.innerHTML = "<p class='hint' style='margin:0 0 4px'>Paragraph " + "ABCDEFG"[pi] + "</p>";
+    const p = document.createElement("p"); p.className = "serif"; p.style.cssText = "font-size:18px;line-height:1.7";
+    const w = document.createElement("p"); w.className = "why"; w.hidden = true;
+    s.forEach((t, i) => {
+      const sp = document.createElement("span"); sp.className = "sent"; sp.textContent = t; sp.tabIndex = 0; sp.setAttribute("role", "button");
+      const go = () => {
+        if (d.dataset.done) return;
+        if (i === ans) { d.dataset.done = 1; sp.classList.add("yes"); d.classList.add("right"); w.hidden = false; w.innerHTML = "<strong class='ok'>Correct.</strong> " + why; }
+        else { sp.classList.add("no"); w.hidden = false; w.innerHTML = "<span class='bad'>That is a supporting detail. Try again.</span>"; }
+      };
+      sp.onclick = go; sp.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+      p.appendChild(sp); p.appendChild(document.createTextNode(" "));
+    });
+    d.appendChild(p); d.appendChild(w); $(id).appendChild(d);
+  });
+}
+
+// Dropdown matching. rows: [label, correctValue], options: [[value, text]]
+function dropMatch(id, btnId, fbId, rows, options, opt) {
+  opt = opt || {};
+  rows.forEach(([label], i) => {
+    const d = document.createElement("div"); d.className = "qrow";
+    d.innerHTML = "<span class='num'>" + ((opt.start || 1) + i) + "</span><div><div class='serif' style='font-size:18px'>" + label + "</div><select data-i='" + i + "' style='margin-top:6px;max-width:100%'><option value=''>Choose…</option>" + options.map(([v, t]) => "<option value='" + v + "'>" + t + "</option>").join("") + "</select><div class='small-fb'></div></div>";
+    $(id).appendChild(d);
+  });
+  $(btnId).onclick = () => {
+    let ok = 0;
+    $(id).querySelectorAll("select").forEach(s => {
+      const row = rows[s.dataset.i]; const g = s.value === row[1]; if (g) ok++;
+      s.style.borderColor = g ? "var(--green)" : "var(--red)";
+      s.nextElementSibling.innerHTML = s.value ? (g ? (row[2] ? "<span class='ok'>" + row[2] + "</span>" : "") : "<span class='bad'>Not this one.</span>") : "";
+    });
+    score(fbId, ok, rows.length, opt.good, opt.bad);
+  };
+}
+
+// Countdown timer that reveals a blurred element
+function countdown(btnId, clockId, seconds, revealId, onEnd) {
+  let t = null, left = seconds;
+  const show = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  $(clockId).textContent = show(seconds);
+  $(btnId).onclick = () => {
+    if (t) return; if (revealId) $(revealId).classList.remove("blurred"); $(btnId).disabled = true;
+    t = setInterval(() => { left--; $(clockId).textContent = show(Math.max(left, 0)); if (left <= 0) { clearInterval(t); $(clockId).textContent = "Time!"; if (onEnd) onEnd(); } }, 1000);
+  };
+  return { stop: () => clearInterval(t), elapsed: () => seconds - left };
+}
+
+// Writing box with live checklist. tests: [label, fn(text)]
+function writeBox(taId, wcId, listId, tests) {
+  const ta = $(taId);
+  const run = () => {
+    const t = ta.value; const n = words(t); $(wcId).textContent = n + " word" + (n === 1 ? "" : "s");
+    $(listId).innerHTML = "";
+    tests.forEach(([l, f]) => { const li = document.createElement("li"); li.textContent = l; if (t.trim()) li.className = f(t) ? "pass" : "fail"; $(listId).appendChild(li); });
+  };
+  ta.addEventListener("input", run); run();
+}
+
+
+// topic tabs
+document.querySelectorAll("#topicTabs .tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#topicTabs .tab").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".topicpane").forEach(p => p.hidden = p.dataset.t !== b.dataset.t);
+});
+// search across all topics
+(function () {
+  const s = $("idSearch"), rows = [...document.querySelectorAll("#searchBody tr")];
+  s.addEventListener("input", () => {
+    const q = norm(s.value);
+    if (!q) { $("searchPane").hidden = true; $("searchInfo").hidden = true; $("topicView").hidden = false; return; }
+    let n = 0; rows.forEach(r => { const hit = norm(r.textContent).includes(q); r.hidden = !hit; if (hit) n++; });
+    $("topicView").hidden = true; $("searchPane").hidden = false; $("searchInfo").hidden = false;
+    $("searchInfo").textContent = n ? n + " result" + (n === 1 ? "" : "s") + ". Clear the search to go back to the topics." : "No idioms match. Try another word.";
+  });
+})();
+// hide meanings (self-test)
+$("hideM").onchange = e => document.querySelector("main").classList.toggle("hide-meaning", e.target.checked);
+document.querySelectorAll(".idtable td.m").forEach(td => td.onclick = () => td.classList.toggle("peek"));
+// Exercise 1 and 2
+dropMatch("ex1", "ex1Btn", "ex1Fb", [["Burn the midnight oil", "I"], ["A piece of cake", "F"], ["Once in a blue moon", "D"], ["Hit it off", "A"], ["Cost an arm and a leg", "J"], ["Break the ice", "H"], ["Under the weather", "C"], ["Back to square one", "B"], ["Let the cat out of the bag", "E"], ["Sit on the fence", "G"]], [["A", "A. Become friends quickly"], ["B", "B. Start again from the beginning"], ["C", "C. Feel slightly ill"], ["D", "D. Very rarely"], ["E", "E. Reveal a secret accidentally"], ["F", "F. Something very easy"], ["G", "G. Avoid making a decision"], ["H", "H. Make people feel comfortable"], ["I", "I. Work late at night"], ["J", "J. Be extremely expensive"]], { good: "All correct: you know these meanings well.", bad: "Check the red ones against the topic tables in Part B." });
+dropMatch("ex2", "ex2Btn", "ex2Fb", [["I have an important examination next week, so I need to <span class=\"hl\">________</span>.", "Hit the books"], ["She was <span class=\"hl\">________</span> when she received her university acceptance letter.", "Over the moon"], ["Many families struggle to <span class=\"hl\">________</span> because of rising living costs.", "Make ends meet"], ["The teacher told a funny joke to <span class=\"hl\">________</span> during the first lesson.", "Break the ice"], ["Good employees are willing to <span class=\"hl\">________</span> to satisfy their customers.", "Go the extra mile"], ["Losing my previous job was actually <span class=\"hl\">________</span> because I found a better opportunity.", "A blessing in disguise"], ["You shouldn't believe everything you read online. You should <span class=\"hl\">________</span>.", "Take it with a pinch of salt"], ["We had been working for ten hours, so we decided to <span class=\"hl\">________</span>.", "Call it a day"], ["We need to <span class=\"hl\">________</span> to solve this difficult problem.", "Think outside the box"], ["Even though you failed the exam, <span class=\"hl\">________</span> and try again.", "Keep your chin up"]], [["Over the moon", "Over the moon"], ["Hit the books", "Hit the books"], ["Make ends meet", "Make ends meet"], ["Break the ice", "Break the ice"], ["Go the extra mile", "Go the extra mile"], ["A blessing in disguise", "A blessing in disguise"], ["Take it with a pinch of salt", "Take it with a pinch of salt"], ["Call it a day", "Call it a day"], ["Think outside the box", "Think outside the box"], ["Keep your chin up", "Keep your chin up"]], { good: "All correct.", bad: "Read each sentence again: which idiom fits the situation?" });
+// Exercise 3
+(function () {
+  const wrong = ["I was on the cloud nine when I passed my exam.", "My brother is a night birds.", "The new phone costed me an arm and a leg.", "I only travel abroad once in a blue moons.", "I need to hit the book because my exams are approaching.", "My best friend and I hit off immediately.", "I was under the weather yesterday, so I didn't went to work.", "She let the cat out of bag.", "We need to think outside from the box.", "He passed the examination by the skin of his tooth."], key = ["I was on cloud nine when I passed my exam.", "My brother is a night owl.", "The new phone cost me an arm and a leg.", "I only travel abroad once in a blue moon.", "I need to hit the books because my exams are approaching.", "My best friend and I hit it off immediately.", "I was under the weather yesterday, so I didn't go to work.", "She let the cat out of the bag.", "We need to think outside the box.", "He passed the examination by the skin of his teeth."];
+  const n2 = t => t.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
+  wrong.forEach((w, i) => { const d = document.createElement("div"); d.className = "ex-row"; d.innerHTML = "<span class='num'>" + (i + 1) + "</span><div><div class='given'>" + w + "</div><input type='text' data-i='" + i + "' value=\"" + w.replace(/"/g, "&quot;") + "\" aria-label='Corrected sentence " + (i + 1) + "'><div class='small-fb'></div></div>"; $("ex3").appendChild(d); });
+  $("ex3Btn").onclick = () => { let ok = 0; $("ex3").querySelectorAll("input").forEach(inp => { const i = +inp.dataset.i; const g = n2(inp.value) === n2(key[i]); if (g) ok++; inp.style.borderColor = g ? "var(--green)" : "var(--red)"; inp.nextElementSibling.innerHTML = g ? "<span class='ok'>Correct.</span>" : "<span class='bad'>Answer: " + key[i] + "</span>"; }); score("ex3Fb", ok, key.length, "All correct: you fixed every idiom.", "Compare your sentences with the answers in red."); };
+})();
+// Exercise 4
+(function () {
+  const items = ["I rarely eat fast food.", "The examination was very easy.", "I was extremely happy when I got the job.", "My friend and I became friends very quickly.", "I studied until very late last night.", "The restaurant was extremely expensive.", "We had to start the project again.", "I helped my classmate with her assignment.", "I don't particularly enjoy horror films.", "The teacher explained the problem perfectly."], key = ["I eat fast food once in a blue moon.", "The examination was a piece of cake.", "I was over the moon when I got the job.", "My friend and I hit it off immediately.", "I burned the midnight oil last night.", "The restaurant cost an arm and a leg.", "We were back to square one.", "I lent my classmate a hand with her assignment.", "Horror films are not my cup of tea.", "The teacher hit the nail on the head."];
+  items.forEach((t, i) => { const d = document.createElement("div"); d.className = "ex-row"; d.innerHTML = "<span class='num'>" + (i + 1) + "</span><div><div class='given'>" + t + "</div><textarea rows='1' aria-label='Your sentence " + (i + 1) + "'></textarea><div class='model' hidden><span class='ok'><strong>Possible answer:</strong> " + key[i] + "</span></div></div>"; $("ex4").appendChild(d); });
+  $("ex4Btn").onclick = () => { const show = $("ex4Btn").textContent.startsWith("Show"); $("ex4").querySelectorAll(".model").forEach(m => m.hidden = !show); $("ex4Btn").textContent = show ? "Hide possible answers" : "Show possible answers"; };
+})();
+// Exercise 5
+(function () {
+  const ids = ["A blessing in disguise", "Go the extra mile", "Once in a blue moon", "Cost an arm and a leg", "A turning point"];
+  const core = t => norm(t).replace(/^(a|an|the) /, "").replace(/^go /, "").replace(/^cost /, "");
+  ids.forEach((idm, i) => { const d = document.createElement("div"); d.className = "ex-row"; d.innerHTML = "<span class='num'>" + (i + 1) + "</span><div><div class='given'><mark>" + idm + "</mark></div><textarea rows='2' aria-label='Your sentence with " + idm + "'></textarea><ul class='checks' style='margin:4px 0'><li>Uses the idiom</li><li>At least eight words</li></ul></div>"; $("ex5").appendChild(d);
+    const ta = d.querySelector("textarea"), li = d.querySelectorAll("li");
+    ta.addEventListener("input", () => { const t = ta.value; if (!t.trim()) { li.forEach(x => x.className = ""); return; } li[0].className = norm(t).includes(core(idm)) ? "pass" : "fail"; li[1].className = words(t) >= 8 ? "pass" : "fail"; }); });
+})();
+// Speaking timers
+function speakTimer(newId, qId, clockId, goId, list, secs) {
+  let t = null, left = secs; const show = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const reset = () => { clearInterval(t); t = null; left = secs; $(clockId).textContent = show(secs); $(goId).disabled = false; };
+  $(newId).onclick = () => { $(qId).textContent = list[Math.floor(Math.random() * list.length)]; reset(); };
+  $(goId).onclick = () => { if (t) return; $(goId).disabled = true; t = setInterval(() => { left--; $(clockId).textContent = left > 0 ? show(left) : "Time!"; if (left <= 0) { clearInterval(t); t = null; } }, 1000); };
+}
+speakTimer("spNew", "spQ", "spClock", "spGo", ["Are you an early bird or a night owl?", "Do you enjoy cooking?", "How often do you travel?", "Do you enjoy shopping?", "What do you usually do when you feel stressed?", "Do you like meeting new people?", "Do you prefer studying alone?", "Do you enjoy learning new skills?"], 30);
+speakTimer("cdNew", "cdQ", "cdClock", "cdGo", ["A time when you overcame a challenge", "A person who helped you", "An important decision you made", "A memorable trip", "A skill you learned", "Something expensive you would like to buy"], 60);
+</script>
+<script id="st-script">(function(){
+  var bar=document.createElement('div');bar.className='st-progress';document.body.appendChild(bar);
+  function upd(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}
+  addEventListener('scroll',upd,{passive:true});upd();
+  var b=document.getElementById('st-done-btn');if(!b)return;var done={};try{done=JSON.parse(localStorage.getItem('aum-done')||'{}')}catch(e){}
+  function draw(){var on=!!done[12];b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Lesson done':'Mark this lesson as done';}
+  b.onclick=function(){done[12]=!done[12];try{localStorage.setItem('aum-done',JSON.stringify(done))}catch(e){}draw();};draw();
+})();</script>
+</body>
+</html>
