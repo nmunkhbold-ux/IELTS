@@ -32,7 +32,7 @@ window.READING_TEST = {
       },
       {
        "n": 3,
-       "a": "hairs"
+       "a": "hair / hairs"
       },
       {
        "n": 4,
@@ -61,7 +61,7 @@ window.READING_TEST = {
       {
        "n": 8,
        "text": "The Florida manatee lives in warmer waters than the Antillean manatee.",
-       "a": "FALSE"
+       "a": "NOT GIVEN"
       },
       {
        "n": 9,
